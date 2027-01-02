@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>历史日报 · 2027-01-02</title>
+<style>
+  :root{
+    --bg:#f5f4f0; --ink:#161616; --muted:#6b7280; --line:#e5e2dc;
+    --accent:#e0457a; --navy:#101c2c; --gold:#e8b45a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px 18px 60px}
+
+  /* ===== 深色报头 ===== */
+  .hero{background:var(--navy);color:#fff;border-radius:16px;padding:34px 36px;display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+  .hero-left{flex:1 1 380px;min-width:0}
+  .kicker{color:var(--gold);font-size:12px;letter-spacing:.22em;font-weight:600;margin-bottom:14px}
+  .hero h1{font-size:44px;line-height:1.15;letter-spacing:.01em;white-space:nowrap}
+  .hero .sub{color:#93a3b8;font-size:13px;letter-spacing:.08em;margin-top:10px}
+  .hero .status{color:#7d90a6;font-size:13px;margin-top:18px}
+  .hero .status b{color:var(--gold);font-weight:600}
+  .enso-card{background:#fff;color:var(--ink);border-radius:12px;padding:16px 20px;flex:0 1 300px;min-width:230px}
+  .enso-card .t{font-size:12px;color:var(--muted);letter-spacing:.12em}
+  .enso-card .v{font-size:38px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+  .enso-card .s{font-size:15px;font-weight:700;margin-top:2px}
+  .enso-card .m{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .kind-el_nino .v,.kind-el_nino .s{color:#c2410c}
+  .kind-la_nina .v,.kind-la_nina .s{color:#1d4ed8}
+  .kind-neutral .v,.kind-neutral .s{color:#6b7280}
+  .enso-card .na .v,.enso-card .na .s{color:#9ca3af}
+  .backlink{display:inline-block;margin:14px 0 0;color:var(--accent);font-size:13px}
+
+  /* ===== 标签栏 ===== */
+  .tabs{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:14px 2px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#374151;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit}
+  .tab .n{font-size:11px;color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums}
+  .tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tab.active .n{color:var(--gold)}
+
+  /* ===== 模块 ===== */
+  .module{display:none;margin-top:22px}
+  .module.show{display:block}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(16,28,44,.04)}
+  .mod-note{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .mod-error{color:var(--muted);font-size:14px;padding:18px 0}
+
+  .group-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin:22px 0 6px}
+  .group-title:first-child{margin-top:0}
+  .group-title .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .group-title.enso-disaster .dot{background:#dc2626}
+  .group-title.enso-agri .dot{background:#65a30d}
+  .group-title.enso-south .dot{background:#0e7c86}
+  .group-title.enso-agency .dot{background:#1d4ed8}
+  .group-count{font-size:12px;color:var(--muted);font-weight:400}
+
+  /* 新闻条目 */
+  .item{padding:20px 0;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:none;padding-bottom:4px}
+  .badges{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .country{color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;letter-spacing:.05em}
+  .outlet{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .zh-title{font-size:19px;font-weight:700;line-height:1.5}
+  .en-title{font-size:14px;color:#555;margin-top:5px;line-height:1.55}
+  .zh-snippet{font-size:15px;color:#333;line-height:1.85;margin-top:10px}
+  .en-snippet{font-size:13px;color:#777;line-height:1.7;margin-top:8px}
+  .meta{margin-top:10px;font-size:12px;color:var(--muted)}
+  .meta a{color:var(--accent)}
+  .meta a:hover{text-decoration:underline}
+
+  /* X 热搜排行 */
+  .rank{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .rank:last-child{border-bottom:none}
+  .rank .no{color:var(--accent);font-variant-numeric:tabular-nums;font-size:12px;flex:0 0 24px;font-weight:600}
+  .rank .word{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
+  .rank .orig{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+  .rank .heat{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+
+  /* 特朗普时间线 */
+  .timeline{border-left:2px solid #dbe3ee;margin-left:6px}
+  .post{position:relative;padding:0 0 26px 22px}
+  .post:before{content:"";position:absolute;left:-6.5px;top:7px;width:11px;height:11px;border-radius:50%;background:#1d4ed8;border:2px solid #fff}
+  .post .date{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .post .en{font-size:15px;line-height:1.8;color:#222;word-break:break-word}
+  .post .zh{font-size:15px;line-height:1.85;color:#444;margin-top:8px;word-break:break-word}
+
+  /* 归档 */
+  .arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .arch a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;font-variant-numeric:tabular-nums}
+  .arch a:hover{border-color:var(--accent);color:var(--accent)}
+
+  .footer{margin-top:34px;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
+
+  @media (max-width:960px){
+    .hero{padding:26px 22px}
+    .hero h1{font-size:34px}
+    .enso-card{flex:0 0 100%}
+    .card{padding:18px 18px}
+    .zh-title{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-left">
+      <div class="kicker">● DAILY BRIEF · 每日电讯</div>
+      <h1>历史日报</h1>
+      <div class="sub">US DAILY BRIEF · 原文 + AI 中文对照 · 2027-01-02</div>
+      <div class="status">更新于 2027-01-02 11:04（北京） · 每天 07:00 自动更新 · 本期共 <b>175</b> 条</div>
+      <a class="backlink" href="../index.html">← 返回最新一期</a>
+    </div>
+    
+    <a class="enso-card kind-el_nino" href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/" target="_blank" rel="noopener">
+      <div class="t">厄尔尼诺指数 NIÑO 3.4</div>
+      <div class="v">+3.6°C</div>
+      <div class="s">超强厄尔尼诺</div>
+      <div class="m">SST 30.2°C · 截至 2026-12-23 当周 · NOAA CPC 周度更新</div>
+    </a>
+    
+  </header>
+
+  <nav class="tabs" id="tabs">
+    
+    <button class="tab" data-tab="headlines">头条<span class="n">65</span></button>
+    
+    <button class="tab" data-tab="politics">政治<span class="n">15</span></button>
+    
+    <button class="tab" data-tab="military">军事<span class="n">9</span></button>
+    
+    <button class="tab" data-tab="tech">科技<span class="n">9</span></button>
+    
+    <button class="tab" data-tab="finance">财经<span class="n">8</span></button>
+    
+    <button class="tab" data-tab="entertainment">娱乐<span class="n">10</span></button>
+    
+    <button class="tab" data-tab="sports">体育<span class="n">8</span></button>
+    
+    <button class="tab" data-tab="enso">厄尔尼诺专板<span class="n">30</span></button>
+    
+    <button class="tab" data-tab="x_trends">X 美国热搜<span class="n">11</span></button>
+    
+    <button class="tab" data-tab="trump">特朗普动态<span class="n">10</span></button>
+    
+    <button class="tab" data-tab="archive">历史归档<span class="n">30</span></button>
+  </nav>
+
+  
+
+  
+  <section class="module" id="tab-headlines">
+    <div class="card">
+      
+        
+        
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">Reuters</span>
+    </div>
+    <div class="zh-title">US, Israel launch new airstrikes against Iran after months-long lull in fighting - Reuters</div>
+    
+    
+    <div class="en-snippet">US, Israel launch new airstrikes against Iran after months-long lull in fighting Reuters US-Israeli attacks targeted Iran’s top leaders as well as suspected chemical weapons sites: Live updates CNN Wh</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">NBC News</span>
+    </div>
+    <div class="zh-title">Trump officials say China, possibly Russia are helping Cuba with drones - NBC News</div>
+    
+    
+    <div class="en-snippet">Trump officials say China, possibly Russia are helping Cuba with drones NBC News Inside the Cuban military drone facility hit by US airstrikes CNN US intel agencies brief Congress but provide no evide</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPeUZ5Z0Z6X0xfaWI1RnY0cjRSQU1ndGZLeS1jNk00cjJZQ0ZRQ3k1OTR1RkZ1LWlnXzZLRTFJNG9PU0VGMmY1NW1rWmRnMEdaU2pib0VDZEs2bzBQQXlFT3FyN2hsNjZRa2Q1UE9zMDVJaHRTLWdFQ3ZNM0hqS1lwR01uYVJhOWhPME90SlAyT1BFaFU1ZkdORTBQTkpwZ25WUkxKRmdsUzlmSmxFangxaGZPVmlPbkM4bEJ5Unl3?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">The New York Times</span>
+    </div>
+    <div class="zh-title">California Storm Live Updates: Rose Bowl Postponed as Rain Pummels Southern California - The New York Times</div>
+    
+    
+    <div class="en-snippet">California Storm Live Updates: Rose Bowl Postponed as Rain Pummels Southern California The New York Times LIVE: LA storm slams SoCal after tornado watch expires; flood threat remains FOX 11 Los Angele</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxOR0ZkTUpBdjcyVG51STR3S0ZuMFI1eXFPendxeGtBQ2pCeXB6MGFabDZRY05ZcjNVYm1JdVJ0Z0JUSWxROFMxRHU1SFg4WXNtRzZkX0UzNUFVTnV1aUNCNUxhWUYzNGZOUFRrS3VQQ040d3RpTjVERU1KRFRIZm9JeWx1MEhUdHJ3dFpXT3lR?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">CBS News</span>
+    </div>
+    <div class="zh-title">Truck explosion in New York City injures 8; man charged with reckless endangerment - CBS News</div>
+    
+    
+    <div class="en-snippet">Truck explosion in New York City injures 8; man charged with reckless endangerment CBS News East Village box truck explosion injures 8 on East 10th Street ABC7 New York Box Truck Explosion in NYC Leav</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE41S0lYUXhXcmJoMXFlZDFveWFtcVVOWVE3WmJmY2Y1UGV2MmpISy1jdjBoQ2k1OHFXYWZ4NjZfLWZ1RkhqTmRDbDVsbk5Eb1U0aE1oY0VzY1o1eFlod3NpdGY3azhTRTBLdmV4a1ZlZUVzSl9Wam8yUmZZdnM?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">The Guardian</span>
+    </div>
+    <div class="zh-title">‘Making a Murderer’ subject Brendan Dassey’s life sentence commuted by Wisconsin governor - The Guardian</div>
+    
+    
+    <div class="en-snippet">‘Making a Murderer’ subject Brendan Dassey’s life sentence commuted by Wisconsin governor The Guardian ‘Making a Murderer’ subject gets life prison sentence commuted by lame-duck Wisconsin governor CN</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQMnBUTU5RU0RJM3NUN2ZFNi1kMTMxVFN5VExqX2tSSGZJRnFYaVRlamgwck1JVHphelptcjhTY3paZUIwQVdmdFpYSXpFaEUtc0VrUVlBMTN0MlJ5anlISWd5djNPM05BcThlekw4TllsLXZUbVpYOVd5d2lfOHBXRFBjTzdvN2tSa2FYbE81SHBTY2RBUnlLMnVNaVAzZkdLbUlYMQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">Axios</span>
+    </div>
+    <div class="zh-title">Scoop: Trump, Eisenkot speak ahead of New Year&#39;s Day U.S. meeting on Iran - Axios</div>
+    
+    
+    <div class="en-snippet">Scoop: Trump, Eisenkot speak ahead of New Year&#39;s Day U.S. meeting on Iran Axios WATCH LIVE: Trump speaks after new U.S.-Israel strikes on Iran PBS Iran’s foreign minister says country is primed for mo</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE9UaXpHdWtrYms2eVlnV0pnMnVpS25FQWdIV2xCd2pDa0lkM0lacHFHY1VjQ0RWOWxXMkZSNTQzbFdvWW1ldEg2bk9FZGUwQ0hKWUdhMFg5TklFd0JRdVZmZGFIQl9qbmotWDZiUENSaGw1dDA?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">NBC News</span>
+    </div>
+    <div class="zh-title">Ground stop ordered after JetBlue flight crash lands at Florida airport - NBC News</div>
+    
+    
+    <div class="en-snippet">Ground stop ordered after JetBlue flight crash lands at Florida airport NBC News JetBlue Plane Evacuated in Florida After Landing With Its Nose Gear Up The New York Times 1 runway reopens at FLL after</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQRkpDaHJKZ1d5NHhxSnNFeE1DUTVKeFNHa19CeUhRUUkzNjVNZ0x6eFNYRU42WDlZNFhSMnp3RkZFSnR1TUw2NzJDczg5OWM2bk9PR01ET3ZQQ2tPSlFMLUswanhfcEduUmxZSDdnazVBQlVCVVJKWjFGQkE0VlgzYkRuQl9yUlBFazBkR1BlalpONHJmbXZJdk42Nm5FUkt2OXlRZ2tPMVlaUFd3cFNj?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">The Hill</span>
+    </div>
+    <div class="zh-title">Jeffries, Schumer vow to end ‘reckless’ war after renewed Iran strikes - The Hill</div>
+    
+    
+    <div class="en-snippet">Jeffries, Schumer vow to end ‘reckless’ war after renewed Iran strikes The Hill Schumer, Jeffries vow Democrats will use every tool to rein in Trump’s Iran war in coming days CNN Democrats Vow ‘Every </div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFA5cFYzUzBqMVVpcWhUNmtGeDI2cm51d2t2dnRnbmpVa3pRV1NwY3oyYkhIRTFtbjliYzB5QVhyQnhKeURiX0NkbC1IYXNhMmVFbDZwc3lVanVyam1KVXlkNWNNYThOVC1QVndNOTBoYXRGenJsN0V3dUhZVdIBgAFBVV95cUxQLVlOa0Z6QjFlLTJMdkYwYVpIc0lOMlJtVDhyQkU4MUItSEk5a0E3Ui1DVE5xNmhPUjV1QWhGVDlhR3RiaWNILTZCNU9reExuUzJyQTFXQ0lvM3J0aTc1RGZCTlRGR0NxbGdlYTdGRTY4aGJieU5ObU1lWlRDcVBVRg?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">Reuters</span>
+    </div>
+    <div class="zh-title">China vows countermeasures over US law banning Chinese cars - Reuters</div>
+    
+    
+    <div class="en-snippet">China vows countermeasures over US law banning Chinese cars Reuters Opinion | Chinese E.V.s Are Sleek, Cheap and Fuel-Efficient. Why Did Trump Just Ban Them? The New York Times China vows to retaliate</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3JBQXFQTm9Cd1JvemdobEpzV05vQnZqdzZhN2J3T0I1Wkw3VTBSQmQ2UHNvY01VcVJOVU5VTFhiUmRiTnRKLVBNcEtsTWs5OTlXU2pnelN4RGZCbHhzQXpINFZBYUtab2htbERVd3h5YVI2Yk9HdkhvakZZUkkxcmxVdVM2andEa3NVeWJ6NEtXTHRVVy1pVDNidGdVMkNqaUlsYUU1Vl9VUUk?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">Los Angeles Times</span>
+    </div>
+    <div class="zh-title">In outgoing move, Newsom commutes 167 death sentences, implores California Supreme Court for more - Los Angeles Times</div>
+    
+    
+    <div class="en-snippet">In outgoing move, Newsom commutes 167 death sentences, implores California Supreme Court for more Los Angeles Times Gov. Newsom renews mass death penalty commutations request KCRA Newsom Asks Californ</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOTkJDRXVSTXRGbmxpVVNZc2VtMDV5ME5Fa2R3N1Z1R2ZkczVBMmxnU3R2ZTJwMnVPeFNyUk4xVkJ5SW5YbXRWNXlyVnFGbmN4MXNEMW1UUTdwd2VXQkxfMkxSLXlBSTFZQVdRczNXVjBxWm1XYUFfbTFkb0lCc3BzT0l0TkoyLW9LdzNyRElNUzJtMlhYdFA2YUVtV200TTNWQS1oVXhtajhMREJXRWdrSTZBMUpPTWc0?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">Reuters</span>
+    </div>
+    <div class="zh-title">Deep snow, bad weather hamper rescue efforts at Indian Kashmir avalanche site - Reuters</div>
+    
+    
+    <div class="en-snippet">Deep snow, bad weather hamper rescue efforts at Indian Kashmir avalanche site Reuters Before Deadly Kashmir Avalanche, Villagers Warned of Danger Above Them The New York Times Kashmir&#39;s locals become </div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPZVRtcTdfSUk1a05pMkNXa0dJbWdUSVJvWm5VRk53dXBZbC1Oc0ctV2YtdGRiOGxKdHN1d0tDSnl5bWlkU2JwMDl1QTFLeDhwMWlzNTNySEJRbTY2bUdveGo5aGI1TmNXcGI4bEVaUHJkczZ2MXYycTNsY2ZjVjE5em41ZGFUMkUwQ2JHRHF0bTBTS01rUk9NWFJPelR3VFJEeE1sZ2p3Rm9YUldkQzJDeE1uUHlydWJSRENkbFpOcVotLVZQWVhHSkJR?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">PBS</span>
+    </div>
+    <div class="zh-title">Britain enacts groundbreaking law to create a smoke-free generation - PBS</div>
+    
+    
+    <div class="en-snippet">Britain enacts groundbreaking law to create a smoke-free generation PBS See more headlines &amp; perspectives on Google News</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOZk50M2ZnMmtoeDBhRWF4SGhYanRSV0NUS2xLdUtJWHgzMGU5eERfUlQ3UGlNTmR2Rk1tQ3J4Rk80SDhYRnhtc0M1TmhUaWFUeXhna3RwUHpZdXladWtQclBORTZCRVdrT3MtMWZQemQwR2FibnpLeUMtOXZoMTBzTC15REVRUW1HTmNFMm9XRlI2Snh5UkxyWmZ5bi12Q01kWGIxNQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">AP News</span>
+    </div>
+    <div class="zh-title">A stark new year for Palestinians in Gaza as Israeli strikes kill at least 18 - AP News</div>
+    
+    
+    <div class="en-snippet">A stark new year for Palestinians in Gaza as Israeli strikes kill at least 18 AP News Israeli Strikes Kill 18 People in Gaza, Health Officials Say The New York Times Israeli attacks kill 20 Palestinia</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNaFdfMHk3bGdxRDdoOV9pQ1JwUjZ1TVZnS0dQSkhGbU02Nl9Yd2Y0ejRGTFExbER0QVd3NDJMWVBnYXpxVTdRUzloRlNLRHBIXzBuQWZFd25KRm55RWphX2s4VVU3eU9Vb1pfWDNKSFB1Z0VOY3g0VXlQM0NKVzJhVk5EaVlFcmxwbFpETzJ5bHJCTGx2cDgwMU4tdWNaY2M?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">Euronews.com</span>
+    </div>
+    <div class="zh-title">Pope Leo XIV urges salvation for world dominated by &#39;worship of power&#39; - Euronews.com</div>
+    
+    
+    <div class="en-snippet">Pope Leo XIV urges salvation for world dominated by &#39;worship of power&#39; Euronews.com Pope urges peace and salvation for world dominated by &#39;worship of power&#39; NPR As Conflicts Rage Globally, Pope Leo XI</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQVnVrVWRGbTNrdmN1cU5NNzhWRTRseDl1bkRpWlpiT1JYMEVVaUtWOGFlTUdZU2lhYlhOU2k4bWZMUGlmNEN4QzVsZy1YRUxXN25fMzRaUGZkYTBCREowUmExaGFrbTlEb3RDMnBCS21ISDRJMThoZU5nZUp1SWlVOWVpM09jNllrMFZ3QWZpWUJ6WEEwMkZJbmtWdm1TM1VlYTdyTTQzcm80ZzlFaUo4SU5DbWtDQ2o3?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">Yahoo Finance</span>
+    </div>
+    <div class="zh-title">Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest - Yahoo Finance</div>
+    
+    
+    <div class="en-snippet">Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest Yahoo Finance Prediction: Nvidia Will Cut Forward Guidance Within the First Few Months of 2027 Yahoo Finance NVIDIA Has Lost</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxOZDZnUEx2ejZEZFhwOUhLVEFXcU5NQVlOOVBENnB5aEZzT2oyM0w3QnRrYkpfUzlkZUtrRHBQNXUxT2pTQUpTRFFJLWttYklVS0drdXdYU0tSUG1xMXlwTFFVUUtxVTBYYVRJMXhEUGd1NGdzUEx5WUZhSS01SnZSQ3I0aW9Ib2VlOW1jMXAzbHBQRHM?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">BeInCrypto</span>
+    </div>
+    <div class="zh-title">US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery - BeInCrypto</div>
+    
+    
+    <div class="en-snippet">US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery BeInCrypto Oil prices climb, bitcoin slides as U.S. and Israel launch new strikes on Iran MarketWatch Crypto Market Today, Jan. 1: Bitcoi</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBUa2I4cGhRaFl2T0VfTktLNnQ5SU1weUVuS1ZOUGd5NjBkMW1SMkdjZlFOZ01aSDdwWkFiSVMybEhuQ21COENqWnJPajg3cUhtWlRpYjA0WERWT2IycUluZHdRSTZvWmU5dHk0Ymx2YTEtQ29RQ1lrc1JJTQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">Business Insider</span>
+    </div>
+    <div class="zh-title">Vercel&#39;s CEO Sparks SpaceX Speculation With 4 Words and an Emoji - Business Insider</div>
+    
+    
+    <div class="en-snippet">Vercel&#39;s CEO Sparks SpaceX Speculation With 4 Words and an Emoji Business Insider</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOQUxGNnZ0ZzFiNWhpWGdaSng0b2hFUURDSGdNUlBFVUJnQko2TDBsS0lBNndGaTF2MXYtQWt3emcxU2RhVmg2VWVYVkV0WHNvOFplM2dSeWRyNHFaaDNVM1diSHdCZ3lRY0N3RXljWGlPMzVzLTE2dVFRN0N4dFlxYkstVlFrd215cFBfRjdtdmZ0Uk1LNExMdnpB?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">Reuters</span>
+    </div>
+    <div class="zh-title">New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours - Reuters</div>
+    
+    
+    <div class="en-snippet">New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours Reuters OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOTU5UOW9acFZRLXJWbGl4NGtGWU1haThZUWsyZUJvTnZiUmZQcXA3cjZqcFhycjVqWFpVaE1RbzdLMkpVbXQ3bEt5WXZ6M1dTaXVLS0tXM3MxY3U1Qi01NlkyMzNjTzVHcEk1bEk5YmNsX3F0d0VxUG90ZGRyeEFwTG9ESkxMQkp6N0JsLUZVN0h2aFZsTldfS05hME1icVMyQloxcDJsWVktT3l0RkdLaGFEbGJKZWtyUlhtTkdEZ29mMW40?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">The Verge</span>
+    </div>
+    <div class="zh-title">Google raises Pixel 11 prices by up to $350 - The Verge</div>
+    
+    
+    <div class="en-snippet">Google raises Pixel 11 prices by up to $350 The Verge Google Adds Massive Price Increases to Pixel 11 Pro Series Droid Life Google Pixel 11 series gets a price hike, making waiting a costly mistake Ho</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE5hRHMxQ2R1YW40U0hwQ3BUZDZLaDRld3JyNUJFaTlRYl9TNEJkMUZaRFdRNm9vX0Fralo1WlozajdHZk5DYXZwbjhBTlhxVUJ5VkstVTdWSng2WTJ6eHZ6cm5HOXlJQmlDZEh4Q2dWdG9wZw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      
+      <span class="outlet">The Guardian</span>
+    </div>
+    <div class="zh-title">The iPhone is turning 20: share your memories - The Guardian</div>
+    
+    
+    <div class="en-snippet">The iPhone is turning 20: share your memories The Guardian 20 Years Ago, Apple Teased the Biggest Product Launch in Its History MacRumors 20 Years Ago, Steve Jobs Introduced a Device That Changed Almo</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNaklhbWxfaUM2WFRQV0pUYmgzWjk0bDhWdGJnTkZCZUNsQl9hbGlncnE0QnBvT2NIT2VPQmtxczktNllaVDNPS0ZfVV83QXZFWElxdDZUUjBxSE5UeC1LdmVzczhMVDRqaE51R0Nla2FNdUo4TC1xVnpiV0hBVC0wd015anMyQVAzcVJzNlBWVUZ6VzFLcjVEUl9Pdw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">The New York Times</span>
+    </div>
+    <div class="zh-title">Trump Declassifies Sensitive Intelligence on Iran</div>
+    
+    
+    <div class="en-snippet">The White House plans to detail some of the material on Saturday as the president seeks to justify renewing the war.</div>
+    <div class="meta">2027-01-02 · <a href="https://www.nytimes.com/2027/01/01/us/politics/trump-iran-intelligence.html" target="_blank" rel="noopener">阅读原文 nytimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">The New York Times</span>
+    </div>
+    <div class="zh-title">Eisenkot to Israelis: Prepare for ‘Challenging Days’ of War With Iran</div>
+    
+    
+    <div class="en-snippet">The new prime minister said the attack aimed at “inflicting significant, long-term damage.” He also suggested that the campaign could be a “prolonged effort.”</div>
+    <div class="meta">2027-01-02 · <a href="https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-eisenkot-warning.html" target="_blank" rel="noopener">阅读原文 nytimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">The New York Times</span>
+    </div>
+    <div class="zh-title">Tornadoes Are Unusual in Southern California. It’s Had Two This Week.</div>
+    
+    
+    <div class="en-snippet">“This isn’t Tornado Alley, you know,” said one meteorologist in Los Angeles.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.nytimes.com/2027/01/01/weather/tornadoes-southern-california-rare.html" target="_blank" rel="noopener">阅读原文 nytimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">The New York Times</span>
+    </div>
+    <div class="zh-title">A Sinkhole Opened Under a Home as Storm Battered Southern California</div>
+    
+    
+    <div class="en-snippet">A Hollywood Hills resident was awakened by the sound of a sinkhole opening up under her house as a powerful storm battered Southern California. Someone fell into a hole elsewhere in the city and was r</div>
+    <div class="meta">2027-01-02 · <a href="https://www.nytimes.com/2027/01/01/weather/california-sinkholes-storm.html" target="_blank" rel="noopener">阅读原文 nytimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">The New York Times</span>
+    </div>
+    <div class="zh-title">JetBlue Plane Evacuated in Florida After Landing With Its Nose Gear Up</div>
+    
+    
+    <div class="en-snippet">Five passengers were taken to a hospital after the pilots declared an emergency and the plane landed with its nose gear up at the Fort Lauderdale-Hollywood International Airport on Friday evening.</div>
+    <div class="meta">2027-01-02 · <a href="https://www.nytimes.com/2027/01/01/us/jetblue-plane-crash-fort-lauderdale.html" target="_blank" rel="noopener">阅读原文 nytimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">The New York Times</span>
+    </div>
+    <div class="zh-title">The Role of Trump’s Trustees in the Kennedy Center Chaos</div>
+    
+    
+    <div class="en-snippet">By law, the Kennedy Center’s board of trustees maintains and protects the institution. Instead the performing arts center and its board are in shambles.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.nytimes.com/2027/01/01/us/politics/kennedy-center-trump.html" target="_blank" rel="noopener">阅读原文 nytimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">CNN</span>
+    </div>
+    <div class="zh-title">俄罗斯当局拘留圣彼得堡咖啡馆爆炸案嫌疑人</div>
+    <div class="en-title">Russian authorities detain suspect over St. Petersburg cafe blast</div>
+    
+    
+    <div class="meta"><a href="https://edition.cnn.com/webview/europe/live-news/russia-ukraine-war-news-04-03-23/index.html" target="_blank" rel="noopener">阅读原文 edition.cnn.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">NPR</span>
+    </div>
+    <div class="zh-title">Rose Bowl Game postponed as severe weather pummels Southern California</div>
+    
+    
+    <div class="en-snippet">With more storms headed to the area, organizers decided to push the game to Saturday just hours before it was scheduled to kick off.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california" target="_blank" rel="noopener">阅读原文 npr.org ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">NPR</span>
+    </div>
+    <div class="zh-title">The U.S. and Israel have launched new strikes against Iran</div>
+    
+    
+    <div class="en-snippet">The United States and Israel launched new military strikes against Iran on Friday, prompting a wave of Iranian attacks in response.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran" target="_blank" rel="noopener">阅读原文 npr.org ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">NPR</span>
+    </div>
+    <div class="zh-title">New Year&#39;s storm batters California with more drenching rains and a blizzard in the mountains</div>
+    
+    
+    <div class="en-snippet">Downpours flooded streets and caused mudslides across southern California. Meanwhile, so much blinding snow fell in the mountains that it was being measured by the feet rather than inches.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.npr.org/2027/01/01/nx-s1-6098696/new-years-storm-batters-california" target="_blank" rel="noopener">阅读原文 npr.org ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">NPR</span>
+    </div>
+    <div class="zh-title">Reporter&#39;s Notebook: Looking back at the year that upended the Kennedy Center</div>
+    
+    
+    <div class="en-snippet">A year ago, the Kennedy Center was still hosting some performances. As the year closes out, the main building sits dark with no renovation date on the horizon.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.npr.org/2027/01/01/nx-s1-6098035/reporters-notebook-looking-back-at-the-year-that-upended-the-kennedy-center" target="_blank" rel="noopener">阅读原文 npr.org ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">NPR</span>
+    </div>
+    <div class="zh-title">Trump weighs new attacks on Iran. And, what the world can expect for the year ahead</div>
+    
+    
+    <div class="en-snippet">There is growing uncertainty that diplomatic talks will help prevent another escalation between Iran and the U.S. And, NPR international correspondents weigh in on what to keep an eye on this year.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.npr.org/2027/01/01/g-s1-162026/up-first-newsletter-trump-iran-east-potomac-park-canada-tariffs-world-changes-2027" target="_blank" rel="noopener">阅读原文 npr.org ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">NPR</span>
+    </div>
+    <div class="zh-title">Pope urges peace and salvation for world dominated by &#39;worship of power&#39;</div>
+    
+    
+    <div class="en-snippet">Pope Leo XIV opened the new year on Friday by calling for peace and salvation for a world dominated by the &#34;worship of power&#34; and thirst for technological progress.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.npr.org/2027/01/01/g-s1-162028/pope-new-year-message" target="_blank" rel="noopener">阅读原文 npr.org ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#9f1239">英国</span>
+      <span class="outlet">BBC</span>
+    </div>
+    <div class="zh-title">Kashmir villagers tell BBC they dug for avalanche survivors for days</div>
+    
+    
+    <div class="en-snippet">Local people were left to search for survivors on their own as mobile networks were down and roads blocked.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 bbc.co.uk ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#9f1239">英国</span>
+      <span class="outlet">BBC</span>
+    </div>
+    <div class="zh-title">Inside Havana shipyard targeted by US strikes</div>
+    
+    
+    <div class="en-snippet">BBC correspondent Will Grant sees inside the destroyed Cuban military facility and naval shipyard, days after a US strike.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 bbc.co.uk ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#9f1239">英国</span>
+      <span class="outlet">BBC</span>
+    </div>
+    <div class="zh-title">Cuba says drones targeted in US strikes were for &#39;defensive&#39; use</div>
+    
+    
+    <div class="en-snippet">The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 bbc.co.uk ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#9f1239">英国</span>
+      <span class="outlet">BBC</span>
+    </div>
+    <div class="zh-title">Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say</div>
+    
+    
+    <div class="en-snippet">There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 bbc.co.uk ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#9f1239">英国</span>
+      <span class="outlet">BBC</span>
+    </div>
+    <div class="zh-title">&#39;Every step we take is a victory&#39;: One year on from deadly Swiss ski resort fire</div>
+    
+    
+    <div class="en-snippet">As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 bbc.co.uk ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#9f1239">英国</span>
+      <span class="outlet">BBC</span>
+    </div>
+    <div class="zh-title">Burnham urged alternative to Iran strikes in Trump call, No 10 says</div>
+    
+    
+    <div class="en-snippet">BBC News has been told British bases were not used in the US strikes on Friday evening.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 bbc.co.uk ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">France 24</span>
+    </div>
+    <div class="zh-title">US and Israel launch strikes on Iran</div>
+    
+    
+    <div class="en-snippet">The United States and Israel have launched major new strikes against Iran, and Tehran says it has responded.</div>
+    <div class="meta">2027-01-02 · <a href="https://www.france24.com/en/video/20270102-us-and-israel-launch-strikes-on-iran" target="_blank" rel="noopener">阅读原文 france24.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">France 24</span>
+    </div>
+    <div class="zh-title">US and Israel launch strikes on Iran, Tehran responds with missiles</div>
+    
+    
+    <div class="en-snippet">The US and Israel launched a major new wave of joint strikes on Iran on Friday, reigniting a conflict that threatens to spiral across the Middle East. Tehran has vowed to retaliate, as explosions are </div>
+    <div class="meta">2027-01-02 · <a href="https://www.france24.com/en/middle-east/20270102-us-and-israel-launch-strikes-on-iran-tehran-responds-with-missiles" target="_blank" rel="noopener">阅读原文 france24.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">France 24</span>
+    </div>
+    <div class="zh-title">Russia, Ukraine accuse each other of violations as fragile New Year ceasefire ends</div>
+    
+    
+    <div class="en-snippet">Ukraine and Russia accused each other on Friday of violating a New Year ceasefire thousands of times with drone attacks and shelling, though there were no reports of major airstrikes during the 48-hou</div>
+    <div class="meta">2027-01-01 · <a href="https://www.france24.com/en/europe/20270101-russia-ukraine-accuse-each-other-violations-fragile-new-year-ceasefire-ends" target="_blank" rel="noopener">阅读原文 france24.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">France 24</span>
+    </div>
+    <div class="zh-title">DR Congo and rebel alliance agree to month-long ceasefire</div>
+    
+    
+    <div class="en-snippet">In eastern DR Congo, the government and Rwanda-backed rebels agree to a month-long humanitarian truce aimed at allowing aid to reach civilians caught in the conflict. Meanwhile, in Mauritania, rising </div>
+    <div class="meta">2027-01-01 · <a href="https://www.france24.com/en/tv-shows/eye-on-africa/20270101-dr-congo-and-rebel-alliance-agree-to-month-long-ceasefire" target="_blank" rel="noopener">阅读原文 france24.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">France 24</span>
+    </div>
+    <div class="zh-title">At least 72 dead in Indian Kashmir after Himalayan avalanche goes undetected for days</div>
+    
+    
+    <div class="en-snippet">Rescuers searched through thick layers of snow for survivors and bodies on Friday after an avalanche buried remote Himalayan villages in Indian-controlled Kashmir, leaving at least 72 people dead and </div>
+    <div class="meta">2027-01-01 · <a href="https://www.france24.com/en/asia-pacific/20270101-at-least-72-dead-in-indian-kashmir-after-himalayan-avalanche-goes-undetected-for-days" target="_blank" rel="noopener">阅读原文 france24.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">France 24</span>
+    </div>
+    <div class="zh-title">Russia, Ukraine accuse each other of ceasefire violations</div>
+    
+    
+    <div class="en-snippet">Ukraine and Russia have accused each other of violating a US-mediated New Year ceasefire, casting further doubt over the fragile truce. Kyiv says Russian attacks have killed six civilians since the 48</div>
+    <div class="meta">2027-01-01 · <a href="https://www.france24.com/en/russia-ukraine-accuse-each-other-of-ceasefire-violations" target="_blank" rel="noopener">阅读原文 france24.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">RFI</span>
+    </div>
+    <div class="zh-title">France clears way for more victims of its nuclear tests to claim compensation</div>
+    
+    
+    <div class="en-snippet">More victims of French nuclear tests in Algeria and French Polynesia could receive compensation three decades after France detonated its last nuclear bomb. A radiation threshold used to reject hundred</div>
+    <div class="meta">2027-01-01 · <a href="https://www.rfi.fr/en/france/20270101-france-clears-way-for-more-victims-of-its-nuclear-tests-to-claim-compensation" target="_blank" rel="noopener">阅读原文 rfi.fr ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">RFI</span>
+    </div>
+    <div class="zh-title">French prosecutors suspect same hacker behind four Christmas cyberattacks</div>
+    
+    
+    <div class="en-snippet">French prosecutors suspect the same hacker or group was behind four cyberattacks on French websites over the Christmas holidays that may have exposed the personal data of millions of people.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.rfi.fr/en/france/20270101-french-prosecutors-suspect-same-hacker-behind-four-christmas-cyberattacks" target="_blank" rel="noopener">阅读原文 rfi.fr ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">RFI</span>
+    </div>
+    <div class="zh-title">China vows retaliation over US car ban as Europe weighs security risks</div>
+    
+    
+    <div class="en-snippet">China vowed on Friday to retaliate against a US ban on the sale of Chinese cars, saying it violated international trade rules. European politicians have also raised concerns that Chinese technology co</div>
+    <div class="meta">2027-01-01 · <a href="https://www.rfi.fr/en/international/20270101-china-vows-retaliation-over-us-car-ban-as-europe-weighs-security-risks" target="_blank" rel="noopener">阅读原文 rfi.fr ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">RFI</span>
+    </div>
+    <div class="zh-title">France rings in 2027 with higher pensions, rising costs and new housing rules</div>
+    
+    
+    <div class="en-snippet">France is raising state pensions and tightening rules on how new homes are heated from 1 January, with households also facing higher energy bills, transport fares and insurance premiums. Changes takin</div>
+    <div class="meta">2027-01-01 · <a href="https://www.rfi.fr/en/france/20270101-france-rings-in-2027-with-higher-pensions-rising-costs-and-new-housing-rules" target="_blank" rel="noopener">阅读原文 rfi.fr ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">RFI</span>
+    </div>
+    <div class="zh-title">From the Dakar Rally to the Rugby World Cup, 15 sporting events to watch in 2027</div>
+    
+    
+    <div class="en-snippet">The Dakar Rally returns to Africa for the first time in 20 years in January – kicking off a sporting year that will see France chase their first World Cup titles in women&#39;s football, men&#39;s basketball </div>
+    <div class="meta">2027-01-01 · <a href="https://www.rfi.fr/en/sports/20270101-from-the-dakar-rally-to-the-rugby-world-cup-15-sporting-events-to-watch-in-2027" target="_blank" rel="noopener">阅读原文 rfi.fr ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1e40af">法国</span>
+      <span class="outlet">RFI</span>
+    </div>
+    <div class="zh-title">DR Congo and Kabila’s rebels begin month of truce after fighting in east</div>
+    
+    
+    <div class="en-snippet">A one-month humanitarian truce between the Congolese government and rebels led by former president Joseph Kabila has come into force across the front lines in the eastern Democratic Republic of Congo.</div>
+    <div class="meta">2027-01-01 · <a href="https://www.rfi.fr/en/africa/20270101-dr-congo-and-kabila-s-rebels-begin-month-of-truce-after-fighting-in-east" target="_blank" rel="noopener">阅读原文 rfi.fr ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">TASS</span>
+    </div>
+    <div class="zh-title">Mediators try to resume negotiations with Iran urgently — WSJ</div>
+    
+    
+    <div class="en-snippet">Sources told the newspaper that the mediators are urging Tehran to make concessions on its nuclear program, warning of the threat of the conflict escalating into a protracted regional war</div>
+    <div class="meta">2027-01-02 · <a href="https://tass.com/world/2244227" target="_blank" rel="noopener">阅读原文 tass.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">TASS</span>
+    </div>
+    <div class="zh-title">Trump says US strikes against Iran to last as long as it takes — Fox News</div>
+    
+    
+    <div class="en-snippet">According to journalist Trey Yingst, during a phone interview, the president said that the US might attack a suspected Iranian nuclear facility near the Kolang Gaz-La massif</div>
+    <div class="meta">2027-01-02 · <a href="https://tass.com/world/2244225" target="_blank" rel="noopener">阅读原文 tass.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">TASS</span>
+    </div>
+    <div class="zh-title">Israel not to expand geography of operations against Iran — foreign minister</div>
+    
+    
+    <div class="en-snippet">According to Yair Lapid, the operation was launched to prevent Iran from acquiring nuclear and non-conventional weapons</div>
+    <div class="meta">2027-01-02 · <a href="https://tass.com/world/2244223" target="_blank" rel="noopener">阅读原文 tass.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">TASS</span>
+    </div>
+    <div class="zh-title">Senate Democratic leader says US war with Iran should end</div>
+    
+    
+    <div class="en-snippet">Chuck Schumer said the Democratic majority &#34;will use every constitutional tool at our disposal&#34; to &#34;rein in&#34; President Donald Trump</div>
+    <div class="meta">2027-01-02 · <a href="https://tass.com/world/2244219" target="_blank" rel="noopener">阅读原文 tass.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">TASS</span>
+    </div>
+    <div class="zh-title">Iraqi army announces urgent meeting of top brass — portal</div>
+    
+    
+    <div class="en-snippet">According to sources cited by Shafaq, all officers were urgently recalled from their leave and must arrive at the locations of their units as soon as possible</div>
+    <div class="meta">2027-01-02 · <a href="https://tass.com/world/2244217" target="_blank" rel="noopener">阅读原文 tass.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">TASS</span>
+    </div>
+    <div class="zh-title">Iran says US and Israel kill one child, injure seven — IRNA</div>
+    
+    
+    <div class="en-snippet">The news agency reported that a six-year-old child was intubated and is in critical condition, the other six children sustained serious injuries</div>
+    <div class="meta">2027-01-02 · <a href="https://tass.com/world/2244215" target="_blank" rel="noopener">阅读原文 tass.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">The Moscow Times</span>
+    </div>
+    <div class="zh-title">In New Year’s Address, Putin Thanks Russians for ‘Nationwide Support’ of War</div>
+    
+    
+    <div class="en-snippet">The president offered special thanks to Russian soldiers fighting at the front, calling them the “true sons and daughters of the Fatherland.”</div>
+    <div class="meta">2026-12-31 · <a href="https://www.themoscowtimes.com/2026/12/31/in-new-years-address-putin-thanks-russians-for-nationwide-support-of-war-a812649" target="_blank" rel="noopener">阅读原文 themoscowtimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">The Moscow Times</span>
+    </div>
+    <div class="zh-title">Russia and Ukraine Accuse Each Other of Violating New Year’s Ceasefire</div>
+    
+    
+    <div class="en-snippet">Ukraine’s military said six people had been killed in Russian attacks across the country since the pause in fighting began on Thursday.</div>
+    <div class="meta">2026-12-31 · <a href="https://www.themoscowtimes.com/2026/12/31/russia-and-ukraine-accuse-each-other-of-violating-new-years-ceasefire-a812647" target="_blank" rel="noopener">阅读原文 themoscowtimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">The Moscow Times</span>
+    </div>
+    <div class="zh-title">Former Russian National Guard Officials Sentenced to Prison in Bribery Trial</div>
+    
+    
+    <div class="en-snippet">Investigators said the two officials took kickbacks from National Guard contractors between 2012 and 2014 for “general patronage” on construction contracts.</div>
+    <div class="meta">2026-12-30 · <a href="https://www.themoscowtimes.com/2026/12/30/former-russian-national-guard-officials-sentenced-to-prison-in-bribery-trial-a812645" target="_blank" rel="noopener">阅读原文 themoscowtimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">The Moscow Times</span>
+    </div>
+    <div class="zh-title">Trump and Putin Discuss Ukraine War, Attack on Cuba in Latest Phone Call</div>
+    
+    
+    <div class="en-snippet">Trump said he has a “strong feeling” that Putin wants to end the war despite nearly two years of U.S.-led peace talks yielding few results.</div>
+    <div class="meta">2026-12-30 · <a href="https://www.themoscowtimes.com/2026/12/30/trump-and-putin-discuss-ukraine-war-attack-on-cuba-in-latest-phone-call-a812644" target="_blank" rel="noopener">阅读原文 themoscowtimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">The Moscow Times</span>
+    </div>
+    <div class="zh-title">Russia Hikes Tariffs on Coffee, Seafood and Sweets From ‘Unfriendly’ Countries</div>
+    
+    
+    <div class="en-snippet">The import duty on roasted coffee will nearly double from 13% to 25%, with instant coffee facing a 35% duty.</div>
+    <div class="meta">2026-12-30 · <a href="https://www.themoscowtimes.com/2026/12/30/russia-hikes-tariffs-on-coffee-seafood-and-sweets-from-unfriendly-countries-a812643" target="_blank" rel="noopener">阅读原文 themoscowtimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#475569">俄罗斯</span>
+      <span class="outlet">The Moscow Times</span>
+    </div>
+    <div class="zh-title">Creator of Viral Execution-Joke Website ‘Gosrasstrel’ Leaves Kazakhstan After Receiving Threats</div>
+    
+    
+    <div class="en-snippet">Gosrasstrel, which combines the Russian words for “state” and “execution,” began as a dark-humor post on X in mid-December promising “All Russians will be shot starting Jan. 1.”</div>
+    <div class="meta">2026-12-30 · <a href="https://www.themoscowtimes.com/2026/12/30/creator-of-viral-execution-joke-website-gosrasstrel-leaves-kazakhstan-after-a812642" target="_blank" rel="noopener">阅读原文 themoscowtimes.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#b91c1c">中国</span>
+      <span class="outlet">Global Times</span>
+    </div>
+    <div class="zh-title">From African classrooms to Egypt&#39;s medical app, China&#39;s open-source AI initiative trains Global South teachers in affordable computing to build local solutions</div>
+    
+    
+    
+    <div class="meta">2026-12-10 · <a href="https://www.globaltimes.cn/page/202612/1375961.shtml" target="_blank" rel="noopener">阅读原文 globaltimes.cn ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#b91c1c">中国</span>
+      <span class="outlet">Global Times</span>
+    </div>
+    <div class="zh-title">中国将于7月1日起实行新列车运行图，包括开通北京至乌鲁木齐高铁服务</div>
+    <div class="en-title">China to introduce new train timetable from July 1, including high-speed train service between Beijing and Urumqi</div>
+    
+    
+    <div class="meta">2026-06-18 · <a href="https://www.globaltimes.cn/page/202606/1363810.shtml" target="_blank" rel="noopener">阅读原文 globaltimes.cn ↗</a></div>
+  </article>
+  
+        
+      
+    </div>
+  </section>
+  
+  <section class="module" id="tab-politics">
+    <div class="card">
+      
+        
+        
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">CNN</span>
+    </div>
+    <div class="zh-title">特朗普对34项重罪指控表示不认罪</div>
+    <div class="en-title">Trump pleads not guilty to 34 felony counts</div>
+    
+    
+    <div class="meta"><a href="https://edition.cnn.com/webview/politics/live-news/trump-indictment-stormy-daniels-news-04-03-23/index.html" target="_blank" rel="noopener">阅读原文 edition.cnn.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">CNN</span>
+    </div>
+    <div class="zh-title">哈伯曼透露特朗普为何在演讲中攻击法官及其家人</div>
+    <div class="en-title">Haberman reveals why Trump attacked judge and his family in speech</div>
+    <div class="zh-snippet">CNN政治评论员玛吉·哈伯曼解释了唐纳德·特朗普在因重罪指控被传讯后，在海湖庄园发表演讲时攻击法官及其家人的原因。</div>
+    <div class="en-snippet">CNN political contributor Maggie Haberman explains the reasoning behind Donald Trump&#39;s attacks on the judge and his family during a speech at his Mar-a-Lago resort after he was arraigned on felony cha</div>
+    
+    <div class="meta">2023-04-05 · <a href="https://www.cnn.com/videos/politics/2023/04/05/maggie-haberman-donald-trump-speech-indictment-reaction-sot-cnntm-vpx.cnn" target="_blank" rel="noopener">阅读原文 cnn.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">CNN</span>
+    </div>
+    <div class="zh-title">在特朗普出庭前夕，关于对他的起诉需要了解什么</div>
+    <div class="en-title">What to know about the Trump indictment on the eve of his court appearance</div>
+    
+    
+    <div class="meta">2023-04-05 · <a href="https://www.cnn.com/collections/intl-trump-040223/" target="_blank" rel="noopener">阅读原文 cnn.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">CNN</span>
+    </div>
+    <div class="zh-title">阅读：与封口费有关的特朗普起诉书</div>
+    <div class="en-title">READ: Trump indictment related to hush money payment</div>
+    
+    
+    <div class="meta"><a href="https://cnn.it/411KYN7" target="_blank" rel="noopener">阅读原文 cnn.it ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#b91c1c">中国</span>
+      <span class="outlet">Global Times</span>
+    </div>
+    <div class="zh-title">南非自由日纪念集会揭示了其在后种族隔离时代对尊严和包容性治理的追求</div>
+    <div class="en-title">South Africa freedom day memorial gathering reveals its pursuit of dignity and inclusive governance in post apartheid era</div>
+    
+    
+    <div class="meta">2026-08-23 · <a href="https://www.globaltimes.cn/page/202608/1368830.shtml" target="_blank" rel="noopener">阅读原文 globaltimes.cn ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#b91c1c">中国</span>
+      <span class="outlet">Global Times</span>
+    </div>
+    <div class="zh-title">中国专家批评菲律宾外长称日菲划界“与中国无关”的言论，警告此举有不可告人目的</div>
+    <div class="en-title">Chinese expert criticizes Filipino FM&#39;s claim that Japan-Philippines delimitation &#39;nothing to do&#39; with China, warns move serves ulterior purposes beyond bilateral talks</div>
+    
+    
+    <div class="meta">2026-06-11 · <a href="https://www.globaltimes.cn/page/202606/1363326.shtml" target="_blank" rel="noopener">阅读原文 globaltimes.cn ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#b91c1c">中国</span>
+      <span class="outlet">Global Times</span>
+    </div>
+    <div class="zh-title">东京审判揭穿臭名昭著的靖国神社颠倒黑白的历史叙事</div>
+    <div class="en-title">Tokyo Trial debunks notorious Yasukuni Shrine&#39;s inverted narrative</div>
+    
+    
+    <div class="meta">2026-05-08 · <a href="https://www.globaltimes.cn/page/202605/1360513.shtml" target="_blank" rel="noopener">阅读原文 globaltimes.cn ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Center for Immigration Studies</span>
+    </div>
+    <div class="zh-title">What to Expect from a Democratic-Controlled Congress in 2027 - Center for Immigration Studies</div>
+    
+    
+    <div class="en-snippet">What to Expect from a Democratic-Controlled Congress in 2027 Center for Immigration Studies</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE81VExQcmJQTDUtQlBNbGFXeDBsd3RJbGRUOERxU21MUGszUkR2eU5qZGpJVFhGdnFwZzBRSkcybVVCVzgzZExxTDFQNjdRSThCclhJV1R3aG9aMWJyTDl6OE5JT0tRTEIzS0poeWtEOHBwZW45NTYxWA?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Reuters</span>
+    </div>
+    <div class="zh-title">Historic election gains put new faces in power as Congress convenes - Reuters</div>
+    
+    
+    <div class="en-snippet">Historic election gains put new faces in power as Congress convenes Reuters</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWXVydEphNWRhVVlsVnFuM2dOb1dhYVRPTVFUbFhLanBuN1VrSTU3cDVuRXcxTklxdlJOZ1VLakFsb2lKWXFWWWdGcU9HSmphS1NCREQ4T2pXTkVkTHNUM1ZDcDJzVTA2YXNhZEtlZWlvQWpsRjNOeGdza0xUMzZqNlo1Sm03bnI1aVFMNFNIREhRQVNtVVpJVlp2a01QMkttSjZJdTl5d2FsUQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">PBS</span>
+    </div>
+    <div class="zh-title">Intel agencies brief Congress on Cuba drone program but didn&#39;t assess imminent threat before strike - PBS</div>
+    
+    
+    <div class="en-snippet">Intel agencies brief Congress on Cuba drone program but didn&#39;t assess imminent threat before strike PBS</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxORDJhU0pTWFVLX2lqOHZuRzY1M2oxVHVJb09waUxOTGVUbzFCUXotRW5qQzR4SjZjV2tad1dUekJUZFVUamwxa2d3MWlXOER5MGRMc1FFemw2VnpqcHZnRUFsUXpISXRSSGRKNEQ3VTdXaUJIb184N1VkR2FGQ3ZodTBsQlltckhYRWN0bVh2TERQVlBWSEZqTmEweFVIbWxGXzJOaVZvNUlvVEJtSENkRGpOaGxDdFZXc1E4SER4SWZ5QjlvOXR2UmkzVjJweXNNLVE?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The Texas Tribune</span>
+    </div>
+    <div class="zh-title">14 Texas Democrats begin taking office after historic election wins - The Texas Tribune</div>
+    
+    
+    <div class="en-snippet">14 Texas Democrats begin taking office after historic election wins The Texas Tribune</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNd29iNlRKYW9taWNZczRISzR4Z2xzVzhTZDd0RDFYN0VjS1F6SHBaOG42Sy1IWFZ6b2p0bF9lNmN5QmdwdVpmRVdCdS03OFJQcW02akRaSWFzLXZyYUxkOGpya0NScVhmU2NGRUtnc05IS2YzVms3ZDVPdW9YUWVmaWlzT1ZpUFh0Q2JGNmw3Z0JybFdjU3FrcElFaw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">WSJ</span>
+    </div>
+    <div class="zh-title">A New Congress Starts on Sunday. See How It’s Different. - WSJ</div>
+    
+    
+    <div class="en-snippet">A New Congress Starts on Sunday. See How It’s Different. WSJ</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOMnBaN21kOG9jR2toeXUtelpJaHNXM0RBWFpHeFQxclBTMUZEakFxZ2xvOHhRTVljTDJCVi1jVF9pdWhqWktFOHV0aXE3cS1xZE9fNE5TZXRsNWxEdXJuSjFtODdUTHlEQ1lZTVltU0xSQ2dCc0JyVTVsWTlCc3VDRVFrcG9fS0ROWUNkaVlaYkhRUU9FaWFQenAxUUdyZlRxLThJ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Al Jazeera</span>
+    </div>
+    <div class="zh-title">Lame-duck Trump and a Democrat Congress: What to watch in 2027 US politics - Al Jazeera</div>
+    
+    
+    <div class="en-snippet">Lame-duck Trump and a Democrat Congress: What to watch in 2027 US politics Al Jazeera</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQanpJZEtqWG1vQThpTHVpeU90S3RPenNXRHo0YW5xMy1pTGV1VVBXOFdINE9keUtoeHRKSHNIVFNRcE1JcU1tbHlVZ1paLTlFeVdKcGhHQ0tuYlBqZUxXazk5aDNnRmw5cGUzZDNaNEJ4S185d2lRakE2OTlFZHhWZkFvZVJyUDl1OWt4VkdxWmY1aXF2SThKNHNkNDhQZGtCRWRSTjFKMGpTaGxTTVdnOVc5Z9IBuAFBVV95cUxOZEFOd3NsekxYQng4Z1FQeUk4SjlfT0pIMm81bkR6aWhmTndhbXZYXzRUVTdnVlhwM1dfbEFyM2hTZjRZUnFJTVFVMkZqUzhhQlFnd2w5NDBNelN6YWM4REVhUjhqX2F6V18zVGhCZDJsVFk1TURuVXdaZ0FwUUtKWTdOaUV3T0FrNWt4TXh0bVhLRHNwMzZrV0J5bmQ0OHFoSkUtSmxHTWdZQVBzREhLRllNVEJ5N2hU?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Politico</span>
+    </div>
+    <div class="zh-title">The first day of the Democratic Congress will go like this - Politico</div>
+    
+    
+    <div class="en-snippet">The first day of the Democratic Congress will go like this Politico</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxOQXlqUXFpSGRRV0RTamszQ084d2NZTV8xWmZreUwzbk1Qbnc3MEtkbjRLRGFzSm1JeFJ3WE9PRmUwdjRTcVUzWjhJdHRUbi0wXzM0S3hSRDVtb0I3aHNHMjRVUkZHWGNyOFZFTVQtbmpqakh5ZzJqSVdBOXJ0N0c3VG4tYjlRZw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">CBS News</span>
+    </div>
+    <div class="zh-title">Cape May&#39;s historic Congress Hall selling over 1,000 items ahead of 3-month renovation - CBS News</div>
+    
+    
+    <div class="en-snippet">Cape May&#39;s historic Congress Hall selling over 1,000 items ahead of 3-month renovation CBS News</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQMzhNX3RjcWdJM0tLb29wUS02ejBwa1NBaVlrUW1seS1IM2VFOElXUURJTG1lYmI3RkUwVFI4TzlkRkl0c2RreS1GemZBdVZwb3M2WVNILTRRbkdTeGdXMjNWeHNDbDVuMzlTZV9wbnpLSS1RSXY4UDZqbkFTNXpLSm9aWHBoTjVTMXV5MGNn?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+        
+      
+    </div>
+  </section>
+  
+  <section class="module" id="tab-military">
+    <div class="card">
+      
+        
+        
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#1d4ed8">美国</span>
+      <span class="outlet">CNN</span>
+    </div>
+    <div class="zh-title">视频显示俄罗斯咖啡馆致命爆炸瞬间</div>
+    <div class="en-title">Video shows moment of deadly explosion at cafe in Russia</div>
+    <div class="zh-snippet">当局称，知名俄罗斯军事博主弗拉基米尔·塔塔尔斯基在圣彼得堡一家咖啡馆的爆炸中丧生。美国有线电视新闻网（CNN）记者马修·钱斯报道。</div>
+    <div class="en-snippet">A well-known Russian military blogger, Vladlen Tatarsky, was killed in an explosion at a cafe in St. Petersburg, authorities said. CNN&#39;s Matthew Chance reports.</div>
+    
+    <div class="meta">2023-04-04 · <a href="https://www.cnn.com/videos/world/2023/04/02/russian-military-blogger-vladlen-tatarsky-killed-cafe-explosion-chance-vpx.cnn" target="_blank" rel="noopener">阅读原文 cnn.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">NBC News</span>
+    </div>
+    <div class="zh-title">From Iran to Cuba: How Trump expanded U.S. military interventions in 2026 - NBC News</div>
+    
+    
+    <div class="en-snippet">From Iran to Cuba: How Trump expanded U.S. military interventions in 2026 NBC News</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPTlA5cTFMNlkwcXdxZ1BIRnB5aEI1N3RYWWtBcmFxaGhWekczaTAzTjk1UTZLQjNXRWlhaVhMQml0dXFzUGY1VzlvN1RIY0tYWERkclloYlltaG1XUE05aHc2Y21HaXRLcFNiYzRnRWtoYUlqeW0tSnlwYkt0MmpVajBZZTVvQlJGZHBXMUxUZ09oWWY3STQ3OE9XWDQxTnRYS2xjbU5B?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Oregon Public Broadcasting - OPB</span>
+    </div>
+    <div class="zh-title">The US and Israel launch new joint strikes on Iran, Tehran fires missiles, and other Mideast news - Oregon Public Broadcasting - OPB</div>
+    
+    
+    <div class="en-snippet">The US and Israel launch new joint strikes on Iran, Tehran fires missiles, and other Mideast news Oregon Public Broadcasting - OPB</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxQd3pES0UtV2RsejdYc093YkE2OS1FT1hab2JITUl0TURUb1VyNVlWNUdVeFZyUDlQWUk2bEs3VVdGRHpuT0ExbG1LeVZleXlJbElUVmY4VGdGSVRDMkFJZzNSb2JIYmRvd1hRQVB1dll5bV9UZmdYcDVFcHlqTnZLQkR0Z1diWHhHdzV0WjJ0VGtvSHdxNjdIUXFJVVVpaXNpc1RBZUxGYkZHQWpoV1psRzFDdlFIRHlmaDRKT3k1RXFDYXAxVkZNMUt4UDR5TVhG?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Al Jazeera</span>
+    </div>
+    <div class="zh-title">Missile alerts issued across Ukraine after New Year ceasefire ends - Al Jazeera</div>
+    
+    
+    <div class="en-snippet">Missile alerts issued across Ukraine after New Year ceasefire ends Al Jazeera</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdlptQlNVZFZMQWg2YUV6VEh2TGlISmcxTm0xdjZuZHkwdG5sQTRCb2pLVFBXa2JTSUJKci1FemdxWnZJQ18wSHlZNUtfVmlJdjU0d0hfN1JDWnJta0J2NTN4cmRieXRoS0JJeC1CcFhLeC1ESV9iQnIyMUpoY2E0WUt3RWdVSTJMUUFleE1LSzdEVjJEQVdpT002aDFQOV9pcGJ6eTVNWjRZUdIBrwFBVV95cUxQWFJZRHVaZkNlbk1jRHllXzF4M3ZlMUFWdjRkS3Z4X3ByQmZDb1poY0tDQm5TTUhvSHNBMS1odFh5Z083MDhvUFNDbnI0TEd0cnJkWUlwRHFRRk9vN3RPNjhhamVJMmtGY2ZUSmR5d2NjbHkzOEE4eXhuaEZQd2g3VVdxbWYyeUZDMzdmckJ3MjdGbzVjTng5WXllcVZUZXFXUUtscmtRTnN4cnN1ODNF?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The Guardian</span>
+    </div>
+    <div class="zh-title">Russia violated new year ceasefire killing six people, says Ukraine - The Guardian</div>
+    
+    
+    <div class="en-snippet">Russia violated new year ceasefire killing six people, says Ukraine The Guardian</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPeHo2MG1QazdsWnhhbjhfU2w1LTFTNmxieGVIdjNYMTNBZEtHcTliSzJGNEpKTlFlRnNYR21ULWwyVGRLa2t0Rzk3aUtxV3AwckJlTWMzRDRIUU5IcnNYeE1VRk0yZG5ycmJxa05GUlIwSXNXUzFnMWdacTNZMDF0VmhLOGxRVmx0US1JZmdKaE44NXlDbkk4WGpEczlNcFNpY1lUc2FpemNxeWx6Tld1UGlB?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Reuters</span>
+    </div>
+    <div class="zh-title">Trump says US struck Iran in missile, aerial and drone attack - Reuters</div>
+    
+    
+    <div class="en-snippet">Trump says US struck Iran in missile, aerial and drone attack Reuters</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeGhzNktlaTl1TWk2MS1ITzhhQjBIcGJraTR0SF94aVhuNmwzOHU3VGk4cm4tME1UVW0ya1dnYUhNU0tDSUp1eWhNc0dsY2ZvVmpIYl9JREpmWi1NNHBXNXhhV1hGYjkwY29FX0pyY2xrMWZxdjZxLUZBMFNfZ3FwU0RvU2xoZlR4UjY3SVhPZ25CS0JvaHp1OFUxUnBGdVVoOUUwbGw0M1daU0E?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The Times of Israel</span>
+    </div>
+    <div class="zh-title">No reports of direct injuries from Iranian missile attacks to date - The Times of Israel</div>
+    
+    
+    <div class="en-snippet">No reports of direct injuries from Iranian missile attacks to date The Times of Israel</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOSkxScDR5dlZ4WHU4c1FRekNuRGh5Tl9rbnZHYjRjT0FtakhzUWEwZHNIaFllSnYtdkFZU0FkeGNRRDNJUHNDY0w4VlFwOGRfUGFEN2p3NWNNalVJMVZSMVdPaFpyUGJtVEJIeF91VlRvdjRhRHpJTFRqQWREZ2dncUlYOWV1ai05ZHNtd3RmdkhER0k1N3hJMEtZRWVMTDF3dUtFNHN2U0tvNEZtQ3RaU0hn?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">PBS</span>
+    </div>
+    <div class="zh-title">Live updates: U.S., Israel launch new strikes against Iran - PBS</div>
+    
+    
+    <div class="en-snippet">Live updates: U.S., Israel launch new strikes against Iran PBS</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNSWg1UV9yN1dtSzlRbmFqZDRETUhGUklRSHNjOU4tMnZmQnkyN1FBcDZRSHAxNTlqemZzaF9aMFk2c2RQbnpSR2R0a2JSZ3o1LTR4NGEzdjYyaURfdEJGUmdaU1puSEU2SjBXeVVUajRUdkJISGY3blpNWkJETGo0enNQT21sbGZWQnFKNFctWXoxWXRq?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Defense Priorities</span>
+    </div>
+    <div class="zh-title">Reigniting the Iran war invites retaliation - Defense Priorities</div>
+    
+    
+    <div class="en-snippet">Reigniting the Iran war invites retaliation Defense Priorities</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPeXVLRkZiZjNVVjBfT2I4ZlhaRFBJVUNZZGRZYjQ1TGFTNzRNVTJyWDRKZ0ZwMVFfT1I2NUJkaTQzbXpNSXhLWjZ6ZzBBZ0xBSGZxRHpvVU53YUVyckpucVFZbk9TWU55YUdQMXhyVUpwc1kyVVVycG1oandaY20xMzRVaENYd0lwNDZ0eV9BNWt0dVBmT3d6QQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+        
+      
+    </div>
+  </section>
+  
+  <section class="module" id="tab-tech">
+    <div class="card">
+      
+        
+        
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#b91c1c">中国</span>
+      <span class="outlet">Global Times</span>
+    </div>
+    <div class="zh-title">分析人士称，美国联邦通信委员会禁止中国检测实验室的计划可能扰乱全球电子产品供应链并提高行业成本</div>
+    <div class="en-title">US FCC plan to bar Chinese testing labs could disrupt global electronics supply chains, raise industry costs: analysts</div>
+    
+    
+    <div class="meta">2026-10-09 · <a href="https://www.globaltimes.cn/page/202610/1371820.shtml" target="_blank" rel="noopener">阅读原文 globaltimes.cn ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The Verge</span>
+    </div>
+    <div class="zh-title">Google raises Pixel 11 prices by up to $350 - The Verge</div>
+    
+    
+    <div class="en-snippet">Google raises Pixel 11 prices by up to $350 The Verge Google Adds Massive Price Increases to Pixel 11 Pro Series Droid Life Google Pixel 11 series gets a price hike, making waiting a costly mistake Ho</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE5hRHMxQ2R1YW40U0hwQ3BUZDZLaDRld3JyNUJFaTlRYl9TNEJkMUZaRFdRNm9vX0Fralo1WlozajdHZk5DYXZwbjhBTlhxVUJ5VkstVTdWSng2WTJ6eHZ6cm5HOXlJQmlDZEh4Q2dWdG9wZw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The Guardian</span>
+    </div>
+    <div class="zh-title">The iPhone is turning 20: share your memories - The Guardian</div>
+    
+    
+    <div class="en-snippet">The iPhone is turning 20: share your memories The Guardian 20 Years Ago, Apple Teased the Biggest Product Launch in Its History MacRumors 20 Years Ago, Steve Jobs Introduced a Device That Changed Almo</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNaklhbWxfaUM2WFRQV0pUYmgzWjk0bDhWdGJnTkZCZUNsQl9hbGlncnE0QnBvT2NIT2VPQmtxczktNllaVDNPS0ZfVV83QXZFWElxdDZUUjBxSE5UeC1LdmVzczhMVDRqaE51R0Nla2FNdUo4TC1xVnpiV0hBVC0wd015anMyQVAzcVJzNlBWVUZ6VzFLcjVEUl9Pdw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">TechCrunch</span>
+    </div>
+    <div class="zh-title">How to regain control of your feed if you’re sticking with social media - TechCrunch</div>
+    
+    
+    <div class="en-snippet">How to regain control of your feed if you’re sticking with social media TechCrunch Social media platforms expand feed controls to drive engagement Traders Union Take control of social media: How to cu</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOdHhDTFJHWVNqelV6ZEM2UXVhWFVna1EtLVc5N04talhpTl9IU1dZMjVsR1I3RFo3dWx2TnFfSTBDQjRWbWZXSlhiam1Makd2eU1lRG5TR1dXbEsydTJPM2JGVWhGR19TWjhoSThpdW82M1pEWFVTUmsxVmtZU2xCRjN5UC1KN21LNWdOTUI0bnZFYnNl?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">VideoCardz.com</span>
+    </div>
+    <div class="zh-title">ASUS no longer advises users to “retire” older laptops after disclosing unpatched security vulnerability - VideoCardz.com</div>
+    
+    
+    <div class="en-snippet">ASUS no longer advises users to “retire” older laptops after disclosing unpatched security vulnerability VideoCardz.com Over 200 ASUS laptop models affected by unpatched TouchPad security flaw Windows</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPUEtQWDRETVV6RjhITmVMRHFTZkE3UElSZ0dzQkFVNS1tU01aSy15ODJKUUd4YmFXZ0xZRGloMlp5a01ORGc3R3EwRmxMWmkxTGdEV0ZfZTljOGtVbTJfcHJfOEViQnRUSHJfUUtPczY1R19EZklvR1h3eGdwdlJXS2JZdFp5N2FaajBwUEFZVHlZNEJFMkw1bGVtUlNNVDZ6XzYwTDNEOTNKcC1rTkRhQjBSbnFGSUJYcEI1aDc5b3BzMVhHczhsT1J3?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Warhammer Community</span>
+    </div>
+    <div class="zh-title">Warhammer Miniature of the Year 2026 – The winners revealed - Warhammer Community</div>
+    
+    
+    <div class="en-snippet">Warhammer Miniature of the Year 2026 – The winners revealed Warhammer Community Warhammer 40K: Goatboy’s 2026 Year in Painting Bell of Lost Souls A Huge Year for Warhammer+ Warhammer Community Celebra</div>
+    <div class="meta">2026-12-31 · <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPay1renljajBaRUgwM0EtZFRiRnpOand1UzZwX1VneklHcko2eVBCZ09iQmNvZlZnZkJNaXgyRTlITkY2dXJjc295bi15N3RjTXRJZzVJS1JRcEl1cDlCWFNfSXJzVHV5R2hjOXBuUmhodm9mdjZ2WWxrbk5vOG0ybWF6N0tPTFJVUTNuUy1Ya3M5M0hMZ0hhZ1lGNkY3NkUzVFJjVzV0VWlBUnJtc3FZb0pNc3NraTg0ZkE?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">GameSpot</span>
+    </div>
+    <div class="zh-title">The Biggest New Game Releases Of January 2027 - GameSpot</div>
+    
+    
+    <div class="en-snippet">The Biggest New Game Releases Of January 2027 GameSpot 2027 video games: Resident Evil and Fable among ones to watch BBC The 10 most anticipated video games of 2027 The Guardian 14 most-wanted PS5 gam</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQU1NueEhfZXFLM0RxeUFYc1hpM0ZZLWtsS2dSTzljOWtnZ0pHTTBIMXZVcVhtcEc4Vk44dUN0ckxXb1QweWJNeDVJbTZRaDZuZTByQU1SWkRzcmJfdW9WajdvM0pPOWRzeFhJOXlxZlNmNlZIVEpqWENIUE5jSnYyVWRNYzVqWGM?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The Washington Post</span>
+    </div>
+    <div class="zh-title">Guest Column | Why you should wait until February to set up your fitness tracker - The Washington Post</div>
+    
+    
+    <div class="en-snippet">Guest Column | Why you should wait until February to set up your fitness tracker The Washington Post</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxNZnJBZ0w5eTF1bEx6R0NFS3hHYUdUR3RCcG1oeklqUTZmbUpQaUswS0VIZHY0a0ZQZWtScGVfTFNpT1J2TjRJZ1NOclRmcFh1cWFxMTlOUWFwcThlTVc0MDB1LUlpM2xFWVIyUmpXbWJVZjJTdEJ3aGdUUEdab3JkR1ppSWdleVBocm1EZ1lPMWZKSVdMODBhMV9qRFNvM0pXQkNxNzV2R2t2WXZNRVhDN3pn?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">GameSpot</span>
+    </div>
+    <div class="zh-title">Queen’s Domain Was 2026’s Biggest Surprise With An Even More Surprising Genre Switch - GameSpot</div>
+    
+    
+    <div class="en-snippet">Queen’s Domain Was 2026’s Biggest Surprise With An Even More Surprising Genre Switch GameSpot How modern indie games are channeling the original PlayStation era PlayStation.Blog Queen&#39;s Domain: The Ul</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTlNKSzNUekZydWJtcGJYTlJqU1RWWk5seVpzQWg2MTB2VFh1dTItWkd5ckRpVjh0WUkwR3kyRUxpdWJPQVNRYWhPaE5TN1pJNVRXSUE0VjQwZTBYSml1XzdLWEdqdzVCbU41ZmhBMzVYcVNzY3RZWVpiTHZjRHVYcU9rd3FoeUJsc00wSEtpMkdxeHBWRUtsUjRRV1Vsbm5kOUlDQmZLU19nb1lhVEtGT3EzbjNSWnFl?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+        
+      
+    </div>
+  </section>
+  
+  <section class="module" id="tab-finance">
+    <div class="card">
+      
+        
+        
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The New York Times</span>
+    </div>
+    <div class="zh-title">JetBlue Plane Evacuated in Florida After Landing With Its Nose Gear Up - The New York Times</div>
+    
+    
+    <div class="en-snippet">JetBlue Plane Evacuated in Florida After Landing With Its Nose Gear Up The New York Times 1 runway reopens at FLL after JetBlue flight’s nose gear collapsed during landing WSVN Several passengers inju</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxQcWR0VnJNWG1kUmpNaWhKT0l5QUFCSTR5UFl4OWtzRFBsUWRxQVlSd0tpVHVwWGs4MWs0VGhvYno5NTlUOTN3UHprMThwakZMc1Itd3FMeUY5bm9lSFVUQXRDdnQ1bVV2Y00wQk5vNWNVbmRDVTBNNlhqUTJuWVVadllEajQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Yahoo Finance</span>
+    </div>
+    <div class="zh-title">Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest - Yahoo Finance</div>
+    
+    
+    <div class="en-snippet">Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest Yahoo Finance Prediction: Nvidia Will Cut Forward Guidance Within the First Few Months of 2027 Yahoo Finance NVIDIA Has Lost</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxOZDZnUEx2ejZEZFhwOUhLVEFXcU5NQVlOOVBENnB5aEZzT2oyM0w3QnRrYkpfUzlkZUtrRHBQNXUxT2pTQUpTRFFJLWttYklVS0drdXdYU0tSUG1xMXlwTFFVUUtxVTBYYVRJMXhEUGd1NGdzUEx5WUZhSS01SnZSQ3I0aW9Ib2VlOW1jMXAzbHBQRHM?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">BeInCrypto</span>
+    </div>
+    <div class="zh-title">US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery - BeInCrypto</div>
+    
+    
+    <div class="en-snippet">US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery BeInCrypto Oil jumps in offshore trading, bitcoin slides as U.S. and Israel launch new strikes on Iran MarketWatch Crypto Market Today, J</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBUa2I4cGhRaFl2T0VfTktLNnQ5SU1weUVuS1ZOUGd5NjBkMW1SMkdjZlFOZ01aSDdwWkFiSVMybEhuQ21COENqWnJPajg3cUhtWlRpYjA0WERWT2IycUluZHdRSTZvWmU5dHk0Ymx2YTEtQ29RQ1lrc1JJTQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Business Insider</span>
+    </div>
+    <div class="zh-title">Vercel&#39;s CEO Sparks SpaceX Speculation With 4 Words and an Emoji - Business Insider</div>
+    
+    
+    <div class="en-snippet">Vercel&#39;s CEO Sparks SpaceX Speculation With 4 Words and an Emoji Business Insider</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOQUxGNnZ0ZzFiNWhpWGdaSng0b2hFUURDSGdNUlBFVUJnQko2TDBsS0lBNndGaTF2MXYtQWt3emcxU2RhVmg2VWVYVkV0WHNvOFplM2dSeWRyNHFaaDNVM1diSHdCZ3lRY0N3RXljWGlPMzVzLTE2dVFRN0N4dFlxYkstVlFrd215cFBfRjdtdmZ0Uk1LNExMdnpB?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Reuters</span>
+    </div>
+    <div class="zh-title">New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours - Reuters</div>
+    
+    
+    <div class="en-snippet">New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours Reuters OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOTU5UOW9acFZRLXJWbGl4NGtGWU1haThZUWsyZUJvTnZiUmZQcXA3cjZqcFhycjVqWFpVaE1RbzdLMkpVbXQ3bEt5WXZ6M1dTaXVLS0tXM3MxY3U1Qi01NlkyMzNjTzVHcEk1bEk5YmNsX3F0d0VxUG90ZGRyeEFwTG9ESkxMQkp6N0JsLUZVN0h2aFZsTldfS05hME1icVMyQloxcDJsWVktT3l0RkdLaGFEbGJKZWtyUlhtTkdEZ29mMW40?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">MarketWatch</span>
+    </div>
+    <div class="zh-title">The bond market is flashing a 5% warning for stocks and the economy ahead of 2027 - MarketWatch</div>
+    
+    
+    <div class="en-snippet">The bond market is flashing a 5% warning for stocks and the economy ahead of 2027 MarketWatch 10-year Treasury yield jumps to 5.2% to end 2026 as oil rallies on Iran report CNBC The US Benchmark Yield</div>
+    <div class="meta">2026-12-31 · <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOX1VibmJxLXhCQ1pSdXh0TFFCVDRSUXpoc0tnaThGREFQRDdKVmdmRXNfd1hoZ1pOeWt1N2pLNlVqWHliVkF5QkhWQW1YbVVNT0hRRlAwVEVyLTFUMUZsNUJPejBSZVpzRHBhLWxJRHBMVTNBeVdtbnRHOHdCMWgwaGQ3RXROLUZoUm03eXpuVUJQcmp3WExsSDVlU1hkbjh4ZU5DWUtibGtlTUZrYmhLeldUd0NEaW00MnFQU1NkaEc?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">New York Post</span>
+    </div>
+    <div class="zh-title">Meet the first NYC babies of 2027 — born just seconds apart in the same hospital - New York Post</div>
+    
+    
+    <div class="en-snippet">Meet the first NYC babies of 2027 — born just seconds apart in the same hospital New York Post New year, new babies: Meet New York&#39;s ‘Baby New Year&#39; NBC New York 2 baby girls born 1 minute apart at Br</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPWnZGZ3lDcFhuWU1feUE5d2h4ME11NDd5YlJFRUN1SF96QjBCeUlpTjZ1T2RFX3NIZnNQMzhtMXlNc1JwVFNxYkxpRzhEU3FQMGxIb29rTGhyTGdTWFZEa0lLSFp5S2FpelB3TklELXlxQU4yQjFoOHRJUnJBZTV5ajR1U0RTb2tEbFhfeDduQ0VILXpjSmNHS1hVWVI?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Axios</span>
+    </div>
+    <div class="zh-title">AI&#39;s astonishing leaps in 2026: smarter, cheaper and way too fast - Axios</div>
+    
+    
+    <div class="en-snippet">AI&#39;s astonishing leaps in 2026: smarter, cheaper and way too fast Axios 5 moments that defined Washington’s relationship with AI in 2026 The Hill We Made 5 Predictions About AI in 2026. Here&#39;s Our Rep</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE9WWGl0bzRZeUpfUHBaaWVpdjB2dmNxczU4NlU1cW5vRWJkWVE0alpmR3liZXFwZnMtNTRLNTdPTUNaUFJrUDlmMnJoTnBqOW1CVzhDamdGWS1xZHdtRlhBNnQ5LXZ6a2ZvcmdnckRJT2NJZw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+        
+      
+    </div>
+  </section>
+  
+  <section class="module" id="tab-entertainment">
+    <div class="card">
+      
+        
+        
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Variety</span>
+    </div>
+    <div class="zh-title">The Most Anticipated Films of 2027 - Variety</div>
+    
+    
+    <div class="en-snippet">The Most Anticipated Films of 2027 Variety Star Wars: Starfighter to Frozen 3: 16 of the most exciting films coming up in 2027 BBC The Most Anticipated Movies of 2027 The Hollywood Reporter The 10 mov</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1tSU93RnlTUnQ5aGNHbnFid1BscEJLc1ZtSUxScWNCZ2t0UUhyaTdPT1Izc1d5ZVVWbTBpTC1EeExDc3U0MHEzdExPLUliNzRSRTM0VHBiMHAxRkVIcnFlQnluTnJGYTZ6aUpUOFpQc3o?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Yahoo</span>
+    </div>
+    <div class="zh-title">Jessica Alba’s ex Cash Warren secures lifelong payout from actress’ pension after $3M divorce settlement - Yahoo</div>
+    
+    
+    <div class="en-snippet">Jessica Alba’s ex Cash Warren secures lifelong payout from actress’ pension after $3M divorce settlement Yahoo Jessica Alba’s Ex Cash Warren to Receive Share of Her Acting Pension for Life (Exclusive)</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNbUtPSU9FOXJiMi0xbVJPX3B0TGRsc01kaWVTTU5FakVwQ3BCOHFNVTBQOTFRcDNYX0N3aE9Ucms0eVd2YXdxdXcwVUZxTkNYanlSaFZjWFRsTnpiTmprS0FtZFVULXNSWXJ2WV9OVjAtdEc1U043VVN5NHo3QzNMTU9RTlpBRUZtbGN6dnJmbThiMkhkNzN3UUkxS0Z4dw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">ABC News - Breaking News, Latest News and Videos</span>
+    </div>
+    <div class="zh-title">Alicia Keys to host 2027 Grammys: &#39;I didn&#39;t know I was going to do this again&#39; - ABC News - Breaking News, Latest News and Videos</div>
+    
+    
+    <div class="en-snippet">Alicia Keys to host 2027 Grammys: &#39;I didn&#39;t know I was going to do this again&#39; ABC News - Breaking News, Latest News and Videos Alicia Keys Returns To Host 2027 Grammys On ABC Deadline Alicia Keys Mak</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxOSHVTV3lLcnVYblJFUGhqNEYzQWtHMkU4bmhJYnVfTTJlT2JJZm01NVhKa3l1QWx0RGF3eWNqMGV0R1VmRk8xd19qWVFuTU5YVDlMZ1lmWjVmbDFqOS1Tdnl5ZVdPcGNNQ25qTzF5WjVvSmNmQ1lNSXBVbTE4cWxaeVhEWG5rcnPSAYwBQVVfeXFMTncxdXQ2blhJZ0RiSTZ6NzJBQ1lOUk9hLXdIRHpVbWFvTTV2RDZ1NzNQWklZTHdZTFVEZFdiQmlGV1lzUzdwQnQ1S2dHb1NzdU1Jb3BMdXpLdjR3Q3BYTzFoWDM3NXpVQlhhdUJhdUd2T0hIWFRCSS1sV3h4SUhWcjVIMHE3X29ITUpTOEw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Variety</span>
+    </div>
+    <div class="zh-title">Anne Hathaway on ‘The Odyssey’ Awards Buzz, What She Knows About ‘Devil Wears Prada 3’ and Adding Taylor Swift to Her Wish List of Directors - Variety</div>
+    
+    
+    <div class="en-snippet">Anne Hathaway on ‘The Odyssey’ Awards Buzz, What She Knows About ‘Devil Wears Prada 3’ and Adding Taylor Swift to Her Wish List of Directors Variety Taylor Swift Is on Anne Hathaway’s List of Dream Co</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQVmcyWWZaWUdGOXdGR2xmcVBPWms1T0xCNlJWTm9PaTNVZTNmQkowMDg3VXFIeDdKeEZWMk83ZzZ6MEk2WWhDVkRhVWVJWWxzSzJlSzF4UjcweTZfTk1wYmlfMGxYdUFWa24yYTZMclMyQ2NsTm55aVpWQ2hyU1dmZHJwakU4d2FiZDQzcmZFdFRtUVg0U3hEZE5FTlZEdDQ3R2hlT2FRMkNXekdfQWc?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Bloody Disgusting</span>
+    </div>
+    <div class="zh-title">All The Horror Heading To Hulu, Netflix, &amp; Other Streaming Services in January 2027 - Bloody Disgusting</div>
+    
+    
+    <div class="en-snippet">All The Horror Heading To Hulu, Netflix, &amp; Other Streaming Services in January 2027 Bloody Disgusting The Most Anticipated Horror Movies of 2027 The Hollywood Reporter 13 Horror Movies You Need to See</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNGJCNDJ2WFAwVGx4Nno2Q19xalpsWEVKdnlGNTQ2bW4tM2VFTDBKSmdEUkNDc3VtOV9MRmJoUnYxWFRpQXQydy1tU2V4Z1hpZ0RsN3ZGbGRjR09vNEwxN1RVUjBkNmVsVmlZVFdlSWNEd3hVazFOZm42dUZHQ3dfeGNSMG5lcC1OMzl5TzRRV3BkOFI2MlZSN3VkTjdtNTg5Q0tJRzF4VTJwVEVSRDNJUW1DZE4wRWNwSWd5UTdNbU5jUlV0N3k3Rg?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">E! News</span>
+    </div>
+    <div class="zh-title">Astrologer Aliza Kelly Reveals Her 2027 Predictions for Each Zodiac Sign - E! News</div>
+    
+    
+    <div class="en-snippet">Astrologer Aliza Kelly Reveals Her 2027 Predictions for Each Zodiac Sign E! News Your Yearly Horoscope For 2027 Is Here! What the New Year Brings for Your Zodiac Sign TODAY.com A Very Detailed Astrolo</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxOVk5zUVlwWHdISk1Ldjk0Rll0WURMV2JmODJrQ1owdTFKa3FGOTJpcklzWHpRU3NkbC1lYWZiNXJOeE4wWXV1OFJQejMwT3ZqM0pPTk1xZVpGYXdJcmxkbUp2elhBU3BKR3lySUtCY1IxUDZGNDZHT0YtVTY4bEo2WFFYdw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Page Six</span>
+    </div>
+    <div class="zh-title">Shocking moment ‘DWTS’ pro Val Chmerkovskiy chases down home intruders while totally naked - Page Six</div>
+    
+    
+    <div class="en-snippet">Shocking moment ‘DWTS’ pro Val Chmerkovskiy chases down home intruders while totally naked Page Six See more headlines &amp; perspectives on Google News</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPYVN3RDVKdk0xVVRIREwtdHp1RGVRSUpoMHVhaUtRekRDWWRFTHRMTVFKNk1BUEFXdWt2N2FlT0FERjM0czc5RzJLck5rTVRkeE5rSENfMndsbmpYVzBqQ0lURVVsYWlXVnM2cFJLaWc3WWJzUTEzOWVOZlNVWkwtd2pRWDE1Q1hoWlBjR0JFams4NzFtLTl6aFpsd0VfRHlDUUc3LUJ0bEJIRGJhWjViLVFYYUJNVm00Tnp3aUNpZHNOdnJQeUdV?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The New York Times</span>
+    </div>
+    <div class="zh-title">Louie Pérez, Co-Founder of Los Lobos, Dies at 73 - The New York Times</div>
+    
+    
+    <div class="en-snippet">Louie Pérez, Co-Founder of Los Lobos, Dies at 73 The New York Times Louie Pérez, Los Lobos Co-Founder &amp; Lyricist, Dies at 73 Billboard Louie Pérez, Guitarist and Lyricist of Los Lobos, Dies at 73 Pitc</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE40WEx1YnBzd3d1clB2NTZNamZNTW9xVXNHUm5sN3Nlbnh4SkRISmVFX2hsczBhd0FOMHF0MnpRcjhCTjhleXpaeV9QMnBPYW9USHlpX1owd3VHR21YZFhYRE9HTm1ZNzhSRFM4SlRYY09BVTB5NFE?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The Independent</span>
+    </div>
+    <div class="zh-title">Kiefer Sutherland charged after alleged assault of Uber driver - The Independent</div>
+    
+    
+    <div class="en-snippet">Kiefer Sutherland charged after alleged assault of Uber driver The Independent Kiefer Sutherland Charged With Assaulting, Threatening Uber Driver The New York Times Kiefer Sutherland Charged With Batt</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPX1JXNlNjc1dTZThSZ2pJR21NNUx6Y05YaDNVZ2FHbzNNZHphNnNQZXlMT2x3SFE4UTNGQ05MNmFERXdIajl1OWgxUm9xaFlrT1YzVVBScDZuRjNkRElyTnZMV2EwSTlUUTNvZkhzOWJOa18tNnpOUjJUYjNkSWVvMnVzV3oyS2F4bjZEekdScU5GUXRyOTlwTVp3MVRPdVJLRVJSc0FGY0xpcjJlZ2h5RTNYN1pPQ3FySzNGS1NkaEVTekk?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">PIX11</span>
+    </div>
+    <div class="zh-title">Vincent Van Gogh masterpiece vandalized at MoMA: police - PIX11</div>
+    
+    
+    <div class="en-snippet">Vincent Van Gogh masterpiece vandalized at MoMA: police PIX11 Man throws red paint onto van Gogh&#39;s &#39;The Starry Night&#39; painting at MoMa ABC7 New York Protester Splatters Red Paint on van Gogh’s ‘The St</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxOQlE0aGRXM084cDhxMmZHQTllbUVUZXhYS0x5OGlRQmFRWFhUQnJMRVBITl9KX2lYaEJsQUw2dTAxMnZoWS1oNXByX0Jhc3lGSmVuYzdsdUN4THNDeTRuemI3Z0g4dTF2al9kd1B1RF9QZkQtSGZUTUVnN3lpQmJPaV9MRGRDbWd3dEhSVHh0X3Y5U2_SAZgBQVVfeXFMUERUcFhCOXRUUGNBY19hbG84bzlfRm41LUgwWjkxdzBPYTUxQkU2a1JPR3dQZGRLNE5kNWZEQUgzUU1kTkZMMjdibTJ5eERsbzRIM3NlNHM2WmVOQTMzSVJINmRXcGlBMzdXS0l3ZlRhZWZtanZmZTRNUmFVSXozVlBkOEF2OG4wM2xlR3JySHcxZHlGc0lFbkM?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+        
+      
+    </div>
+  </section>
+  
+  <section class="module" id="tab-sports">
+    <div class="card">
+      
+        
+        
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The Washington Post</span>
+    </div>
+    <div class="zh-title">Storm soaks California amid wind and flood warnings; Rose Bowl postponed - The Washington Post</div>
+    
+    
+    <div class="en-snippet">Storm soaks California amid wind and flood warnings; Rose Bowl postponed The Washington Post Sources: Persistent storm plaguing region forces Rose Bowl to move to Saturday ESPN Why the Rose Bowl postp</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPSkxNaGhVV3RDQmtjUld6RjVyN0RfYzkyUzRKbDh3MVJpaTdQZ3ZvRndZRkc2LUgwbWtaYlFyYlRSd2h1SDBpZjZVYkVPQi10VzBKT1YyNHFjenZPaURGSnQ5TjA3Vm1kclE3aWxhOGx5VkpwWW9sU0Q3TXJWemVick5MVFlMaXFacU95ZW9WcHdkUQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Yahoo Sports</span>
+    </div>
+    <div class="zh-title">1 big spill, 1 huge win: Notre Dame&#39;s savvy adjustment leads to CFP quarterfinal win over Iowa - Yahoo Sports</div>
+    
+    
+    <div class="en-snippet">1 big spill, 1 huge win: Notre Dame&#39;s savvy adjustment leads to CFP quarterfinal win over Iowa Yahoo Sports Notre Dame holds off Iowa comeback to win Cotton Bowl, move into CFP semis ESPN Notre Dame P</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxPbHBBNTJ0QmtEOW1QNGU2M3FTZnRmbGY2a0VlMmxCOV8zNjVXOTViRTIwOXRleWFieF85R0VtcjdhNVU4eFFWcmNkWWR1dS1HZUNPLUxjaWVtLWxNcHZNZzFPSlBLVnNZenpYN3YxeThFT0ZPSUFzbS10Rl9hZjg0bDdEMFB6S2F2SXRsblJrc1JkMTNsUExaeDNrR0RucS1yZVIzYXItY1NlQTFxM3lnUEt1UV9VWXpaTGtWQmJBS3hKVFEweEthdVNDMnhNU1NQRVZfb0l4RzgwU1FQNE5oUW1GTzJtWFg2RTRWSzJodXlCdkEzX2JzMWVmQURXdEk?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The New York Times</span>
+    </div>
+    <div class="zh-title">Warriors GM says Kristaps Porziņģis left team ‘high and dry’ with a ‘lowbrow move’ - The New York Times</div>
+    
+    
+    <div class="en-snippet">Warriors GM says Kristaps Porziņģis left team ‘high and dry’ with a ‘lowbrow move’ The New York Times Warriors GM says Kristaps Porzingis&#39; no-show was a &#39;lowbrow move&#39; ESPN Kristaps Porzingis responds</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOR0RPbjhaaTZqMi1NQ1JpNXZIR1gxa3dkeUVEcmlFRUlmLWdDdHhVLUhPZ1FxME95d2xfbFVzSnBZZDFna0NSc2tHeEtjNU9ERWRHT2xBYmVSMmZUQ1JjYjFmX3NiXy11LTFjcDZrUmw1SG5hWWExMmc1SVN5aDBpNzVFUTBfLVowc1Q2anNzbmowdXBYcUxOMUlVaDhabWNMdGVrMDZB?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">ESPN</span>
+    </div>
+    <div class="zh-title">Lions&#39; Jack Campbell gives positive update on health in wake of neck injury - ESPN</div>
+    
+    
+    <div class="en-snippet">Lions&#39; Jack Campbell gives positive update on health in wake of neck injury ESPN Former Hawkeye Jack Campbell says in Instagram post that he has full movement in all of his extremities KCCI Jack Campb</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNRzF5UU04V2F0MEd4a2FhSzJfY25IRlBfOW1DTzBnTFJDOHA2NVBDSTQtRVBwTzhNVXoyS0Eyc1ZKN1hnMmJWSUd3TkdZVFRDTkVxZ0lockdFZlN3dHNLSHJGMTNqelU4cXJwTFVOUzNzSDcxeG5Jb3hXWWFySmRVSWg4eFpKSXNqSlVwQ3JKVUJwS1VSOEMzaQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">NBC Sports</span>
+    </div>
+    <div class="zh-title">49ers call Christian McCaffrey week-to-week, aren’t considering injured reserve - NBC Sports</div>
+    
+    
+    <div class="en-snippet">49ers call Christian McCaffrey week-to-week, aren’t considering injured reserve NBC Sports 49ers to take on Eagles without Christian McCaffrey, Mike Evans, Deebo Samuel ESPN &#39;We don&#39;t change our game </div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxQc2pJOHBUMDlXVXg5VmIzTzk3eVZscW8za1hNYzZzYnJPclhjUVBNeXphb19YVEUta19Oa2t6N0hmWWVfZjVlVHJ3bjRBd1VvSGhlSXFmYkItNVBJaEQxdFZUbEpMNm5LY0JCWUFpTHBvc3MzdURGUTdZSTlUTTNCd2dBbU9RU25uZTJuZjl6LU5ia0VzblAyTmpNSC10OWJhMFd3MlhyMUJPMEd6YTd5bjdTenFtRWFScjZjQWFkMXppXzc4dUg5enRia1dqdWF0N1gyODZn?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">USA Today</span>
+    </div>
+    <div class="zh-title">Giants claim Carson Wentz in wake of JJ McCarthy injury - USA Today</div>
+    
+    
+    <div class="en-snippet">Giants claim Carson Wentz in wake of JJ McCarthy injury USA Today Giants claim QB Carson Wentz off waivers, send J.J. McCarthy to injured reserve ESPN Giants land new quarterback in wake of J.J. McCar</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdl80Szd6UHF3ZmFSR2VSOGowdmg4SmJTT0NTeGlreVRMZ3ZGbDM1Z0M5MXljbWY3UEpRSDdXNTBjY1BfM041QUphR19tZ1pwLVBCTEZ6eFU1eFhsZVdwdHlyaEY2V2dtR2pWR21JLWd5YmVFbFhybnJDeTR3SWNWc1dlckNSZW1EY1hKZnhucnIwTDJFNnZLLUhwT1dRQkVCSk9GOWRzdjk?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">STLtoday.com</span>
+    </div>
+    <div class="zh-title">Revelation galore for Mizzou in Texas Bowl win over Baylor - STLtoday.com</div>
+    
+    
+    <div class="en-snippet">Revelation galore for Mizzou in Texas Bowl win over Baylor STLtoday.com Baylor&#39;s Micah Gifford sorry for brawl role; safety to enter portal, sources say ESPN Baylor player apologizes after stomping on</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxObUhtV19CTjJLWmJ5TU4yeE9SMGFsWVdZZW1mVXZMaDJuMUFveXJYNjBwWDIyMGpvQlQtZkgzNVoxSVRSUTY0b2RhYnU3LUNDUlhnZ2o3NUtvYU1lQTZRaFM2RjZuS1l5MDJXT2luOFJ1N3pmckdzTkpUWTJDQmNmRk1RUUlyWlg0akVuWkZTOXUyR3NSQTFaZi1GWmk?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">NBC Sports</span>
+    </div>
+    <div class="zh-title">Here’s an idea for making Week 18 more relevant - NBC Sports</div>
+    
+    
+    <div class="en-snippet">Here’s an idea for making Week 18 more relevant NBC Sports NFL Playoff Picture 2027, Week 17 Scenarios, Standings and Bracket Predictions Bleacher Report Playoff-clinching scenarios for Week 17 of 202</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPdFJYMnNjaHc5NlRfV3B4eW5tT0hJa1pUTFlGTGhSZFBFNkhremJtcFRsSUdTTGtJaFhrTEhuam9UN0J2RFhma09SSThaaVNuNjZ5ekstQWl1bEpDUXo0UUJucVRKckI0TkJDQlZvYjhTUUJjbzhvck9Vc3ppZlRIczBHV2kwQXZacWUzbk12MnhHOGdoTnptRDNEZVJ1aW13TTFRR3RxZkdTRWtp?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+        
+      
+    </div>
+  </section>
+  
+  <section class="module" id="tab-enso">
+    <div class="card">
+      
+        
+        <h2 class="group-title enso-agency"><span class="dot"></span>机构预测与解读<span class="group-count">8 条</span></h2>
+        
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">World Meteorological Organization WMO</span>
+    </div>
+    <div class="zh-title">厄尔尼诺/拉尼娜现象 - 世界气象组织（WMO）</div>
+    <div class="en-title">El Niño / La Niña Phenomena - World Meteorological Organization WMO</div>
+    <div class="zh-snippet">厄尔尼诺/拉尼娜现象 世界气象组织（WMO）</div>
+    <div class="en-snippet">El Niño / La Niña Phenomena World Meteorological Organization WMO</div>
+    
+    <div class="meta">2026-12-22 · <a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE80X1h2alZkeU9fZTBLckNKMjdVYmd2SGYxNFdPSE9XUzhFVmNUbTQ1OHk3Mmg5RGo4RG1BdU8tblhjXzl0S2hmdUpxQmF0bENtVHhpQmc2M1Nid1hK?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Britannica</span>
+    </div>
+    <div class="zh-title">厄尔尼诺与拉尼娜有何区别？ - 大英百科全书</div>
+    <div class="en-title">What Is the Difference Between El Niño and La Niña? - Britannica</div>
+    <div class="zh-snippet">厄尔尼诺与拉尼娜有何区别？大英百科全书</div>
+    <div class="en-snippet">What Is the Difference Between El Niño and La Niña? Britannica</div>
+    
+    <div class="meta">2026-12-19 · <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWDFONGJNajgzRDdUeURfdlFOSkt1U1E2RmI4WEpGNGRZRExzVmw4VFBkLUsxdlNfWkE4NVhUWjhseldzY1dYOU1PLTE0bDg2U1ozSC13bkotQnFGSXg3dmNONnRkd2x1bDFwRnRwdHNpN0VXbnNCekRiNGVZeHFaNXhOTkVIZUo4MXQ4?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">EurekAlert!</span>
+    </div>
+    <div class="zh-title">Years of La Niña dampened the 2023 El Niño&#39;s southern oscillation - EurekAlert!</div>
+    
+    
+    <div class="en-snippet">Years of La Niña dampened the 2023 El Niño&#39;s southern oscillation EurekAlert!</div>
+    <div class="meta">2026-12-25 · <a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE1oRHZNMHM0Nk52ZFhhYzU3WUNzREtvVXNNZ1BacFFYYmd1czg2dVVwLW9NQ2Z4UmRSZGJMdGE1QlRTM3c0Q09HQTlTSlRTRkFGWXJteng5Q1VMckZq?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">PreventionWeb.net</span>
+    </div>
+    <div class="zh-title">El Niño-Southern Oscillation (ENSO) - PreventionWeb.net</div>
+    
+    
+    <div class="en-snippet">El Niño-Southern Oscillation (ENSO) PreventionWeb.net</div>
+    <div class="meta">2026-12-29 · <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPYkVDVGNmQVhsaTJrc0pBQ0ZPTVhMa3ZjcUpsSFhYd0ozT3RRVnFobklwSnprelhrWGFjSFJoaGdORngyVkZuNkNCd0Q5UFJZbi1CVHViVU14UmxwcjFIRmE4WVdLeU04dFlnTUREYmUxckFwTGVZYkxLRktNTE5SaA?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">CW39 Houston</span>
+    </div>
+    <div class="zh-title">Could El Niño affect the 2027 Atlantic hurricane season? - CW39 Houston</div>
+    
+    
+    <div class="en-snippet">Could El Niño affect the 2027 Atlantic hurricane season? CW39 Houston</div>
+    <div class="meta">2026-12-26 · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOV1g2UWo4b2o0Q0s3YnFCZUYxbnJEXzdoLVBaZUdvMk9IbTU3UWVKQmRQUmxudFJYZldxQ0tBY1BRZGJDaE9ISVBDMkRaODhwc2taQkR3VENxVHpxTnk5TkxyNlR5RkE1YlJSS3Fhb1UwZEY4NmgyMWMxMjRDN1NQMUVtSDRUX2h20gGOAUFVX3lxTE9nNUxhaDdlbU1TTkpleGNwRFZTNTJQYW5JV3paZ0JjblJfaDB1VnNPZDk2TEU2NmFCNFVvd1huSXlzYkJ3R2tmT2JiT3NuRzFKRENkVlBRMXg1V2Y4bjlSVmFTWEpocGR1QkxQRy0wUEpmOEVqcHNvcmIteXEzX0xkdC1QLUhWOGpua29HNVE?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Welcome to the United Nations</span>
+    </div>
+    <div class="zh-title">El Niño: From Forecast to Protection - Welcome to the United Nations</div>
+    
+    
+    <div class="en-snippet">El Niño: From Forecast to Protection Welcome to the United Nations</div>
+    <div class="meta">2026-12-29 · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFA4bUtHb01pcnZtdGluWmxFbHYwVXdCb180ck8yV2kwLU1kQlhaWjV1Z1ZjOXpQZjlJRjlZdWlNdXpTeWxRLTNHVUhqWmltdC1pVlJ0MktXaktXbW8ySEZ3YkhiVjE0Q1RiR1A0eUdMMUNraldWenc?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Polar Bears International</span>
+    </div>
+    <div class="zh-title">El Niño and Polar Bears - Polar Bears International</div>
+    
+    
+    <div class="en-snippet">El Niño and Polar Bears Polar Bears International</div>
+    <div class="meta">2026-12-22 · <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxPbTBIYThjaUNvUnQtMGVQdUNFLURTY0Z6Vi1uLW1ZNnkwVl84VG1KUFFLRmxmaDY0a1BIT3QzOVNDVkNoY09aaC1GSVJCMEg3NWdTVmlfM3hEMWlPNzRqSGxOdkx1ZmRpZTkwdzNFcGcwTHUzU0Iyd3NGRTV2OHdOZ0VaOGdMUlU?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">World Meteorological Organization WMO</span>
+    </div>
+    <div class="zh-title">Exceptional El Niño nears its peak, impacts will persist into 2027 - World Meteorological Organization WMO</div>
+    
+    
+    <div class="en-snippet">Exceptional El Niño nears its peak, impacts will persist into 2027 World Meteorological Organization WMO</div>
+    <div class="meta">2026-12-22 · <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQVmhqUFRiRVl5LVJOaHRDazA5dHdpM3pzS2hJNmNFTHFIdkdKMlB1X3pfeDdjaG1SZnpLZW8taEZrMnhMS0c4WUE4a3pmbGxOay1lbjRCWlBHODVpbWwzTTIyZjNJVlMyU0VZcjQzZGFPUXhqckxXaHhOQlZqTXVaRzZUM1NxX1VFYUxjZnFWUUs?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+        
+        <h2 class="group-title enso-disaster"><span class="dot"></span>全球天灾动态<span class="group-count">8 条</span></h2>
+        
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Voice of OC</span>
+    </div>
+    <div class="zh-title">Nearly 2 Million Orange County Residents Expected to be Under Flood Watch - Voice of OC</div>
+    
+    
+    <div class="en-snippet">Nearly 2 Million Orange County Residents Expected to be Under Flood Watch Voice of OC</div>
+    <div class="meta">2026-12-29 · <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQTTU3Rlg0X3BkMExjUWpZOUE1UXpIVGtweVA5enliZ1NQalBKTXIxdzFUdUZJTFg4OEhfN0UwUmJnLWtMZ3RUTTZzY1VGcllydm45R3BiSmxTa2VpeEU3Uk5hNVRuUDNnQnlZUkI4djQ3UU9nNGppQ1ViSGdEdmdVMVBfYUlYOW5UMDBSaHF6bFY3THBuQkpQUHIyM05NVFVzU29TbV81aw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">The Olympian</span>
+    </div>
+    <div class="zh-title">Flood warning issued for parts of Western WA. What does that mean? - The Olympian</div>
+    
+    
+    <div class="en-snippet">Flood warning issued for parts of Western WA. What does that mean? The Olympian</div>
+    <div class="meta">2026-12-29 · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBtVFZUek0zOUFtUWZIa3BCVDdUVFVBcEtPUWZxeDJGZTRfZ2owSGNTMkV0YnVKbjJGWlhTa2dNYVpCQUZxRldpVElOaWJYZDVjMTRsSGZ6U2x3RUt5ei1fYjR0R3RDTmZfdVlmQWNqZVlrQ1hiVlHSAXZBVV95cUxNbnR2cnNGVjNQWVJSYmgxdG5VRHVMY25CQXprQ3NoM0xZMUo3bG0zQzdBRXljb2F3OG9ucXpLcThKelFOMGg4SmN4UzRaSGFqWmUxUHN2Wml3UzdkVFRPSDcwdk9rYVpmX3ltVnQyVTRPOFRlLWZR?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Scripps News</span>
+    </div>
+    <div class="zh-title">Hawaii wildfire forces hundreds to evacuate before orders are lifted - Scripps News</div>
+    
+    
+    <div class="en-snippet">Hawaii wildfire forces hundreds to evacuate before orders are lifted Scripps News</div>
+    <div class="meta">2026-12-30 · <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOVlhxNllLZ3U3amVGVTlLZWFBRzJEOFNSc2l1cWYxNDM2a0dzRmo1MlQ4N2lHNTM2a0doWXloN3BKUEZZWVRyTTAtXzlwbW1XTUg4QTBOSV9kZmxIYzBJd0tQNnBGeWhydmV6NXYwYzBBR25qekIwbDgyc3BVTjZ0cGVKN05vU0QzVGIyN2Jtc0VRUDlPUWZSQUNzWmN4akNyeXpKUjE0VzBXeWhXeEF0RGVtYk12eGZ5RWQxU3dZM01HanBkYTUxS215cw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">NBC News</span>
+    </div>
+    <div class="zh-title">Nor’easter threatens post-Christmas travel as 62 million face flood alerts - NBC News</div>
+    
+    
+    <div class="en-snippet">Nor’easter threatens post-Christmas travel as 62 million face flood alerts NBC News</div>
+    <div class="meta">2026-12-26 · <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbGpUM3VVSzBDaG43eWl4NkRmemJNWnlYYTMxOFpmUlkteVNLZ2NTZEhsZ3NkN0QtX0Q3MHhLM1NKWno5cEJCbXh6MlB6ZTdTWm1BeVhEcnMxTjBiYmQ0SnJ2aXZsS0VhRFFtcXMxeFFCMmdUUHBZRU5fSVJwckVQTjFCMWduMUJJOHBJ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">San Francisco Chronicle</span>
+    </div>
+    <div class="zh-title">Bomb cyclone could hit California on New Year’s Day. Here’s what we know - San Francisco Chronicle</div>
+    
+    
+    <div class="en-snippet">Bomb cyclone could hit California on New Year’s Day. Here’s what we know San Francisco Chronicle</div>
+    <div class="meta">2026-12-30 · <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQTVNBdEV5eVRkeGtoMmsybHY0QTlTdXVIV2szbDJIYTR4TUMxSnU2YUxXQkI2UkxONFRyTnFOc1RHbEgxVWhJSHoxOWVNRjhYdGY0dTJuTGhuTERBQkVYelQyUW96QVpjSEJkbEZ3UDNxOWFhZGk2N1NwbDVKclYzdUFYeUEzcGZKQkVZZ3VuYjZZRWc?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Maryland Matters</span>
+    </div>
+    <div class="zh-title">Prescribed burns resume in Maryland amid respite from drought - Maryland Matters</div>
+    
+    
+    <div class="en-snippet">Prescribed burns resume in Maryland amid respite from drought Maryland Matters</div>
+    <div class="meta">2026-12-28 · <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPMzNRd1NpZFc3eTNJOHNUWUZOeWFhenBIcVVsZ290UmZsQjhPNXVrc01lRFF3RG40VjA1TFhRQnhScVNVM3ZUNDR2QVUxVGYwT0s0cHQtUUhrcXAtMTQ5a3ZVRm15aDYxbGx2dW1FWF80RHVCX2FWQW9YTVYwdU83aEFPbTJmMUNmRmdJX3FqV1lrQ0tVWnBiUjdmUG9iQVhfTlNz?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Yale Climate Connections</span>
+    </div>
+    <div class="zh-title">Three key actions needed in an era of increasing hurricane risks - Yale Climate Connections</div>
+    
+    
+    <div class="en-snippet">Three key actions needed in an era of increasing hurricane risks Yale Climate Connections</div>
+    <div class="meta">2026-12-30 · <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQMWk0eGhHUW5sM3daRlFCMHRrMGp6a01Nc2hmbmg5dzFXUFdfMGhsdXY2VWl5c0xXY3NtTUVJYmg2QkZIZlZDdXF4N2hzQXExQkYxY2FPS0tuc2FZcnFubkhQM3BzNWttSmRvSE9lSW5RNEdFYzJZQ1FvTkh3RWJXalU5b3BuRW1vZzQtaXVQTFJYZFdJUnJNUkVqNTZEWWd0Nzl6TC1jblhtTmhz?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Sacramento Bee</span>
+    </div>
+    <div class="zh-title">UPDATE: Flash flood warning for Los Angeles Friday evening - Sacramento Bee</div>
+    
+    
+    <div class="en-snippet">UPDATE: Flash flood warning for Los Angeles Friday evening Sacramento Bee</div>
+    <div class="meta">2027-01-02 · <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE9WRENMelJxd2NMMlJSTWN2VExfVG9SbVBBXzluQ0ZiaHNNVHExcXp4SnEtbnBTdFllRjAtMWUxZGtkMHdBQlBpZEpqZVFoMUhNU0ZKWnkzNDhBY05wX1IxZWRwWHRUSkppRktUd3ZETQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+        
+        <h2 class="group-title enso-agri"><span class="dot"></span>农业与粮食<span class="group-count">8 条</span></h2>
+        
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">CNBC</span>
+    </div>
+    <div class="zh-title">The strongest El Niño in decades is set to push up shipping and food prices in 2027 - CNBC</div>
+    
+    
+    <div class="en-snippet">The strongest El Niño in decades is set to push up shipping and food prices in 2027 CNBC</div>
+    <div class="meta">2027-01-01 · <a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNd3lhUU4zLXg0dTdBLW1lRGFMOGp0T2dlRE0tOTA0UjdKSHJxcVZZNk16dU9kOXl3eFJvU3ZoVEpJTXlRaWFKWFQwVVEwYjVkV1NteXBNMzcwTFd5YjYtSDVITFRySDJSWG1VN0xoNi1RcUNlbU43Y0lxb3czcEVJeTdB0gGHAUFVX3lxTE1CMzJsa2E2Snp5dGlRc3RDQVN2LWRDX281WnRNRV9lNVBDN0dlaTJySXJQWU82YWNDMG51MF84X0lDQmFZaU1Yc1o5Rk9xUy1KWVpCT3BtSE1wb3ZVWVBOa0NweVVjbjNoOXpWSEJoay1KbUpuamNyUXNTNGt2M2wxMV80a3JfSQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Reuters</span>
+    </div>
+    <div class="zh-title">Indonesia may need rice imports in 2027 as drought hits production - Reuters</div>
+    
+    
+    <div class="en-snippet">Indonesia may need rice imports in 2027 as drought hits production Reuters</div>
+    <div class="meta">2026-12-23 · <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQaU44ZHVSQjUzY0dYV0I3QXo0OTB2TXhkc3lwMjlKQ25sX1B6SVVxc05scDJscUhraEVEZkRsT0lxMG5UU2o1VGNOaklDWFIzdXlHSXdJTUI1ajNGS0JqM2hnWmY0STZpbEp3X1dtRlZOLVNmc0NRNFhSX1BPUk45bE1EeXlPc0tHWFM4dlhibDdremQ3MU5VMW8wbGVLMzVzUHFaVTZYU2l2bmhIZnc?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">AgWeb</span>
+    </div>
+    <div class="zh-title">Strongest El Niño on Record Could Spell Disaster For Brazil’s Soybean Crop - AgWeb</div>
+    
+    
+    <div class="en-snippet">Strongest El Niño on Record Could Spell Disaster For Brazil’s Soybean Crop AgWeb</div>
+    <div class="meta">2026-12-23 · <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOdjBNRUU4RFN0WDFYQ1VraUVTZU1QUWh5akFHZk5hWmNZUXhTdnJqYTlDMUcxRWlQS29rU2JSU2IyQ0RPbVNkTzdBcUp5RmU1VVJyV3hDRUdQMHNnNm5OMXUxR2djMFM4dHBjYkdfTm9yU09QQ0RIMWo3SDdfV256SkItakg5XzVPa2xhNE13T1d1M0kzRWZlQTl2WnE1QQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Ohio&#39;s Country Journal</span>
+    </div>
+    <div class="zh-title">Wet South, dry North: El Niño tests South America’s record soybean crop - Ohio&#39;s Country Journal</div>
+    
+    
+    <div class="en-snippet">Wet South, dry North: El Niño tests South America’s record soybean crop Ohio&#39;s Country Journal</div>
+    <div class="meta">2026-12-29 · <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOVzBmSGE4X2VzeF8zclBQMXZqMFV0VHJqNEItMEpRNUtodUFNV1FKZm9xRG56eWlzbTY5V0hWaWh2NC0wSzFUTERzOF9wYjJqUzRmNEVfNUJlLS1kOUdOR0phSHgyN1p1SFdEaXFsTlB4X3pjeHZzSEpqSUZGVnBZOW9uWXNYeDNUd2lONU9wWVBSSlNpZVB0aQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Nature</span>
+    </div>
+    <div class="zh-title">Identification of superior drought-tolerant genotypes of durum wheat based on gene expression assay and agronomic traits - Nature</div>
+    
+    
+    <div class="en-snippet">Identification of superior drought-tolerant genotypes of durum wheat based on gene expression assay and agronomic traits Nature</div>
+    <div class="meta">2026-12-22 · <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0cF9LbWo3WUFyVEl0elRPRHo0T1h0UDYybTBUekd0cXF1TWgwLXlTOTVjRUlwbWNPT0dtS0pla19VSE1IMEFiTFdWMy1WSDFaYWU1emsxUGcyZzBWT3BF?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">EurekAlert!</span>
+    </div>
+    <div class="zh-title">Climate change could reshape where Chinese milk vetch thrives in rice paddies - EurekAlert!</div>
+    
+    
+    <div class="en-snippet">Climate change could reshape where Chinese milk vetch thrives in rice paddies EurekAlert!</div>
+    <div class="meta">2026-12-27 · <a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE9DZzc0dzdzYU15ZGdKbFROcGd3bzlXbmVPVzNIYmJWb1ZuaWdaNDJMbHh4dThyRkxoQkxFOHAyYk5qQ3ZXamNOalV6dkJ4QjJTWU1qZy10dkZVbjh3?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Discover Magazine</span>
+    </div>
+    <div class="zh-title">Climate-Resistant Crops Like Quinoa and Chickpeas Could Help as Climate Change Threatens Major Crops - Discover Magazine</div>
+    
+    
+    <div class="en-snippet">Climate-Resistant Crops Like Quinoa and Chickpeas Could Help as Climate Change Threatens Major Crops Discover Magazine</div>
+    <div class="meta">2026-12-26 · <a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxQM1o0STgtTzJxUGo1VDE4Mm45Z1VTMFo1cVN4eUViaWtqdmpLakZGVWxsLUprNk1tS05GVExnZnNya2xEcWYxZnZTeHRmQm9GRm5GY1NaV013UFNfUVRwQnl2RDRTdnQ4TFl4NkpucEUwZGJOUnRRbnNOeHpoSUFyOXoxN1IyUW9YNDRxMmJEdFN2NmRRTDFrQ2hVWlVGU0dzWEVVSWE5R0VYclJJQTV3d29Sdm53MUhPS0lnYkVpVVBjbWN2T0c3aWR2RmFBS1gyMV83Rzdn?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Idaho State Journal</span>
+    </div>
+    <div class="zh-title">Idaho crop farmers face a third straight losing year as drought, disappearing farmland and debt take their toll with little relief in sight - Idaho State Journal</div>
+    
+    
+    <div class="en-snippet">Idaho crop farmers face a third straight losing year as drought, disappearing farmland and debt take their toll with little relief in sight Idaho State Journal</div>
+    <div class="meta">2026-12-23 · <a href="https://news.google.com/rss/articles/CBMimAJBVV95cUxPelVTTWRycGZxSVpfeDNUVWxvVFJEdlNveE1WUGtIMklZdGZmY2pIXzlQd3M1TlV1UEVOZWNRLWt4T1lFUkQ3MEt4RHFPZEFWSHZMc3Y4djlQeGs3Ui0ySEpEbWE0d2hnaHl0ZWl6YV9CXzhQT3NFS2YzRkN6cVh6YnNKaWV4alg4NXNyTHJCemhLNVpMMHlabzVHcTFTekt0LXpobEhjU0dScnlXaTRJRUlNaGRMUmU2OXhvdkdVYll2bEw3czMwb00xdDF4OWR0UldsV1M4am50cHROcG1tZ2M5SkJRdnNiMG9RR1Ftd256Ym9BUzd6M2stLU9LekoxRFNMUmRsR0YwNGs2SVQydHNHdFNzYm9U?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+        
+        <h2 class="group-title enso-south"><span class="dot"></span>南半球动态<span class="group-count">6 条</span></h2>
+        
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">World Meteorological Organization WMO</span>
+    </div>
+    <div class="zh-title">Exceptional El Niño nears its peak, impacts will persist into 2027 - World Meteorological Organization WMO</div>
+    
+    
+    <div class="en-snippet">Exceptional El Niño nears its peak, impacts will persist into 2027 World Meteorological Organization WMO</div>
+    <div class="meta">2026-12-22 · <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQVmhqUFRiRVl5LVJOaHRDazA5dHdpM3pzS2hJNmNFTHFIdkdKMlB1X3pfeDdjaG1SZnpLZW8taEZrMnhMS0c4WUE4a3pmbGxOay1lbjRCWlBHODVpbWwzTTIyZjNJVlMyU0VZcjQzZGFPUXhqckxXaHhOQlZqTXVaRzZUM1NxX1VFYUxjZnFWUUs?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">World Grain</span>
+    </div>
+    <div class="zh-title">El Niño’s grip tests Brazil soy - World Grain</div>
+    
+    
+    <div class="en-snippet">El Niño’s grip tests Brazil soy World Grain</div>
+    <div class="meta">2026-12-28 · <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBvbmk1ME1KWDRQTlN6SERKWkdwRnpXb1NCMU5HVE5VUUFZVEV1SEEzWkNVZ1g3SkMyU0JYY08wS2JCaW1oRzRxMjN4dnhRMk5oX3FGX2tQUDM4UW1JVG5iVC1ndDdIVktieDk4WjM4azhKczBna0ZtNHFZekhmUQ?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Phys.org</span>
+    </div>
+    <div class="zh-title">At least 31 dead in new Peru mudslide linked to El Niño - Phys.org</div>
+    
+    
+    <div class="en-snippet">At least 31 dead in new Peru mudslide linked to El Niño Phys.org</div>
+    <div class="meta">2026-12-23 · <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1BQzdKcnROaDdvSW1USFg4RmRtcmtHOGZoWXNnTGV1VVdpZnEwMG0yeXY0dzBWbEJZUVI5YzM4M3JIWlZtbHlkNmlqVzBQUzFqb1M2ejlzdlloWm1vM2loY0NZbkNCUDM2TktoOVZWN0I?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">ReliefWeb</span>
+    </div>
+    <div class="zh-title">Heavy Rains and Floods Associated with the El Niño Phenomenon in Peru - Situation Report No. 2 December 30th, 2026) - ReliefWeb</div>
+    
+    
+    <div class="en-snippet">Heavy Rains and Floods Associated with the El Niño Phenomenon in Peru - Situation Report No. 2 December 30th, 2026) ReliefWeb</div>
+    <div class="meta">2026-12-31 · <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxNcEhDZFNWeUJMY3FZVkpDVGlnQVJRd1JTMkUtdWRrc3JZVGFoTTNEXzQ4ZjhQOUh1cmRaX0FtWVRJbUtiMld5TDZ0RzMtNVpIRUo2ZjhOd1kwUG9xeHhpLWpFOHJRVTZJRlU2Q2dVZzFGeFFtMmJDSFJJMElPbEdUNFJqZnpNNTZkSTlmbExUbnFIYXNjZlI5VlBwZl9yLXB5bXE1UV9jWlUwN0dNendDNkNrYktKRERPcmdvSXdSa0dGX3VPaWNaWHpjTEw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">France 24</span>
+    </div>
+    <div class="zh-title">Dozens killed by El Niño-fueled heavy rain in Peru - France 24</div>
+    
+    
+    <div class="en-snippet">Dozens killed by El Niño-fueled heavy rain in Peru France 24</div>
+    <div class="meta">2026-12-24 · <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOZWxCSG5BLVJ6UFB0eXhBWEtwdVY1dDR3T01WQ2xkU1NNendjYnZWdGtuLUpBUVRucDFKUzNOcWIwa2h6M0JOTU80ZVhCeUtGZzN0NmU4bGFZcllmaXZJNXA4a2k3a0hSX3dtQ0N3dXg3NUxidndWdDhrSnRSZzNfYnR0X1ZFeGtPZGhaek5fQmcwZmdsc2ZzcGwwQlYxMFFhbFo0?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+  <article class="item">
+    <div class="badges">
+      <span class="country" style="background:#0e7c86">国际</span>
+      <span class="outlet">Yale E360</span>
+    </div>
+    <div class="zh-title">The Global Impact of El Niño, as Shown in NASA Imagery - Yale E360</div>
+    
+    
+    <div class="en-snippet">The Global Impact of El Niño, as Shown in NASA Imagery Yale E360</div>
+    <div class="meta">2026-12-30 · <a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Dbm9pdnZHNDVPcFJpT1BCVUtvS2g2MTZPdHFZWHN1WlpKdTJOSlVLdEMtZ0dYZ1hnbXhqbm5ubGljenV6UXNKbUNlWjNlS3BmcjRWOHh0bnFPVkJULVg4S09wYlhydw?oc=5" target="_blank" rel="noopener">阅读原文 news.google.com ↗</a></div>
+  </article>
+  
+        
+        
+      
+    </div>
+  </section>
+  
+  <section class="module" id="tab-x_trends">
+    <div class="card">
+      
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23PValley/" target="_blank" rel="noopener">
+          <span class="no">01</span>
+          <span class="word">#PValley</span>
+          
+          <span class="heat">604 score</span>
+        </a>
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23WhoDey/" target="_blank" rel="noopener">
+          <span class="no">02</span>
+          <span class="word">#WhoDey</span>
+          <span class="orig">#WhoDey</span>
+          <span class="heat">398 score</span>
+        </a>
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23CNNNYE/" target="_blank" rel="noopener">
+          <span class="no">03</span>
+          <span class="word">#CNNNYE</span>
+          
+          <span class="heat">337 score</span>
+        </a>
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23RockinEve/" target="_blank" rel="noopener">
+          <span class="no">04</span>
+          <span class="word">#RockinEve</span>
+          
+          <span class="heat">313 score</span>
+        </a>
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23californiatwt/" target="_blank" rel="noopener">
+          <span class="no">05</span>
+          <span class="word">#californiatwt</span>
+          
+          <span class="heat">240 score</span>
+        </a>
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23AEWDynamite/" target="_blank" rel="noopener">
+          <span class="no">06</span>
+          <span class="word">#AEWDynamite</span>
+          
+          <span class="heat">223 score</span>
+        </a>
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23GoDawgs/" target="_blank" rel="noopener">
+          <span class="no">07</span>
+          <span class="word">#GoDawgs</span>
+          <span class="orig">#GoDawgs</span>
+          <span class="heat">223 score</span>
+        </a>
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23BALvsCIN/" target="_blank" rel="noopener">
+          <span class="no">08</span>
+          <span class="word">#BALvsCIN</span>
+          
+          <span class="heat">223 score</span>
+        </a>
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23GoIrish/" target="_blank" rel="noopener">
+          <span class="no">09</span>
+          <span class="word">#GoIrish</span>
+          
+          <span class="heat">221 score</span>
+        </a>
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23BYUvsUGA/" target="_blank" rel="noopener">
+          <span class="no">10</span>
+          <span class="word">#BYUvsUGA</span>
+          
+          <span class="heat">186 score</span>
+        </a>
+        
+        <a class="rank" href="https://getdaytrends.com/united-states/trend/%23LetterboxdFriday/" target="_blank" rel="noopener">
+          <span class="no">11</span>
+          <span class="word">#LetterboxdFriday</span>
+          
+          <span class="heat">6 hours</span>
+        </a>
+        
+        
+      
+    </div>
+  </section>
+  
+  <section class="module" id="tab-trump">
+    <div class="card">
+      
+        <div class="timeline">
+        
+          <div class="post">
+            <div class="date">2027-01-02 · trumpstruth.org · <a href="https://www.trumpstruth.org/statuses/44143" target="_blank" rel="noopener" style="color:var(--accent)">原帖 ↗</a></div>
+            
+              <div class="en">There will be a News Conference tomorrow morning at 9 A.M., at Mar-a-Lago, where Chairman of the Joint Chiefs of Staff, General Caine, Secretary of War, Pete Hegseth, Director of the CIA, John Ratcliffe, and Director of National Intelligence, Jay Clayton, will discuss and document the so far very successful attack on the World&#39;s State Sponsor of Terror, the Islamic Republic of Iran. I will likewise attend. Thank you for your attention to this matter! President DONALD J. TRUMP</div>
+              
+            
+          </div>
+        
+          <div class="post">
+            <div class="date">2027-01-02 · trumpstruth.org · <a href="https://www.trumpstruth.org/statuses/44142" target="_blank" rel="noopener" style="color:var(--accent)">原帖 ↗</a></div>
+            
+              <div class="en">A STATEMENT FROM DONALD J. TRUMP, PRESIDENT OF THE UNITED STATES OF AMERICAThis evening, the United States struck the Islamic Republic of Iran in a missile, aerial, and drone attack, the likes of which has rarely been seen in the Modern Day Military Era. This should have been done long ago by previous Presidents, but none had the courage or will to do so! The longterm and continuous attacks by Iran on America, and other Nations, have been going on for 47 years. Thousands of American Soldiers have been killed during this period of time, not to mention the vast numbers of Soldiers, and others, who have been decimated by Iran&#39;s favorite weapon, the Roadside Bomb (IED). Because of Iran and its leadership, especially General Qasem Soleimani, thousands of people are without legs, arms, and suffered wounds so grave that their lives have been destroyed by the angry, and completely violent, actions of Iran. Most importantly, Iran was weeks away from having a Nuclear Weapon until our Great B-2 Bombers attacked them, in Operation Midnight Hammer, in June 21/22, 2025. Additionally, and very importantly, we terminated Barack Hussein Obama&#39;s JCPOA or, as it is termed by some, The United States Nuclear Surrender to Iran Act.&#34;Iran&#39;s increasingly brazen conduct in recent months includes — A vast lethal plotting and assassination campaign targeting the President, his Cabinet, U.S. Lawmakers, their families, and our Military personnel, a rapid development of chemical weapons, including plans to disperse aerosolized fentanyl over large population centers, ever escalating attacks on Global Shipping and World Commerce, including the mining and closure of the Hormuz Strait, in order to create a World Oil and Energy Shortage, a renewed drive for a Nuclear Weapon, planned terrorist attacks utilizing jihadist cells across the West, seeking longer range missiles that can strike Western Capitals, developing attack drones that can be smuggled to terrorists all across the Globe and, most recently, 75,000 Iranian protestors have been killed, with many more being viciously and unjustly imprisoned.I urge Congress and the World to review specific Intelligence, which I have recently declassified. In doing so, it will be clear to all that I had an absolute duty to act. The IRGC is the Global Fountainhead of Islamic Terror, and it is their strong desire to kill us all. This &#34;cancer&#34; must be eradicated. It has been a scourge on the World for far too long, starting with the storming of the U.S. Embassy and taking our Diplomats hostage in 1979, the bombing of our Great Marines (killing 241) in 1983, and the bombing of the USS Cole in 2000, killing 17 Americans.These religious fanatics have sown chaos, death, and destruction across the entire Middle East ever since, and are committed to becoming even more dangerous. Most importantly, the World&#39;s largest State Sponsor of Terrorism can NEVER have a Nuclear Weapon. Diplomacy was given a chance, MANY TIMES over. The &#34;Supreme Leader&#34; and IRGC squandered the many attempts at negotiating a fair and equitable agreement, in addition to breaking numerous commitments along the way.PLEASE LET THIS STATEMENT SERVE TO REPRESENT THE FACT THAT IF IRAN, IN ANY WAY, SHAPE, OR FORM, ATTACKS REGIONAL ENERGY, THEIR ENERGY, AND OTHER ELEMENTS OF THE IRANIAN INFASTRUCTURE AND ECONOMY, WILL BE SIMULTANEOUSLY OBLITERATED! After decades of Iranian murder, terror, and extortion, the long wait is over. Most importantly, IRAN WILL NEVER HAVE A NUCLEAR WEAPON! President DONALD J. TRUMP</div>
+              
+            
+          </div>
+        
+          <div class="post">
+            <div class="date">2027-01-02 · trumpstruth.org · <a href="https://www.trumpstruth.org/statuses/44141" target="_blank" rel="noopener" style="color:var(--accent)">原帖 ↗</a></div>
+            
+              <div class="en">“Great job President Trump! Someday they’ll be writing about this in the History Books. Right now, the Radical Left refuses to talk about it! There is only one Donald J. Trump!”Irving Q. Schwartz</div>
+              
+            
+          </div>
+        
+          <div class="post">
+            <div class="date">2027-01-02 · trumpstruth.org · <a href="https://www.trumpstruth.org/statuses/44140" target="_blank" rel="noopener" style="color:var(--accent)">原帖 ↗</a></div>
+            
+              <div class="en">[视频帖子]</div>
+              <div class="zh">[Video post]</div>
+            
+          </div>
+        
+          <div class="post">
+            <div class="date">2027-01-01 · trumpstruth.org · <a href="https://www.trumpstruth.org/statuses/44139" target="_blank" rel="noopener" style="color:var(--accent)">原帖 ↗</a></div>
+            
+              <div class="en">HAPPY NEW YEAR, EVERYONE! The potential is GREAT, maybe GREATER THAN EVER BEFORE! Our Country is perfectly set to “rock and roll!” We have never been in a stronger financial position, with thousands of businesses, factories, and plants opening up all throughout the Country. If Republicans and Democrats can unify, Records will be broken. If not, lots of time will be wasted, but the World will go on. It is my Great Honor to be your President at such an important time in History. Hopefully, the next two years will turn out to be very, very special! President DONALD J. TRUMP</div>
+              
+            
+          </div>
+        
+          <div class="post">
+            <div class="date">2027-01-01 · trumpstruth.org · <a href="https://www.trumpstruth.org/statuses/44138" target="_blank" rel="noopener" style="color:var(--accent)">原帖 ↗</a></div>
+            
+              <div class="en">[视频帖子]</div>
+              <div class="zh">[Video post]</div>
+            
+          </div>
+        
+          <div class="post">
+            <div class="date">2027-01-01 · trumpstruth.org · <a href="https://www.trumpstruth.org/statuses/44137" target="_blank" rel="noopener" style="color:var(--accent)">原帖 ↗</a></div>
+            
+              <div class="en">Today I proudly signed an Order implementing the Communist Control Act, Bipartisan Legislation enacted under President Eisenhower, to prevent extremist or seditious organizations operating inside the United States, including those of foreign origin, from illegally conspiring with the Communist Regime in Cuba or, from illegally seeking to overthrow the U.S. system of Government with Communism. President DONALD J. TRUMP</div>
+              
+            
+          </div>
+        
+          <div class="post">
+            <div class="date">2027-01-01 · trumpstruth.org · <a href="https://www.trumpstruth.org/statuses/44136" target="_blank" rel="noopener" style="color:var(--accent)">原帖 ↗</a></div>
+            
+              <div class="en">I am pleased to announce that Lee Zeldin, in addition to his role as EPA Administrator, where he is doing a fantastic job, will be the Acting United States Ambassador to the United Nations, effective immediately. He will not only advocate for Peace and Stability across the Globe, but will ensure that America is given credit for bringing PEACE THROUGH STRENGTH! Congratulations on this very important additional role, Lee — As with everything else you have done, you will be an outstanding Highest Level Ambassador! President DONALD J. TRUMP</div>
+              
+            
+          </div>
+        
+          <div class="post">
+            <div class="date">2027-01-01 · trumpstruth.org · <a href="https://www.trumpstruth.org/statuses/44134" target="_blank" rel="noopener" style="color:var(--accent)">原帖 ↗</a></div>
+            
+              <div class="en">The story about me receiving “graphic war pornography” of people and soldiers being vaporized, as though I enjoy it, is FAKE NEWS! Not only don’t I receive it, if I did, I would be repulsed. These are all made up stories by people that want to remain relevant, but have lost such credibility that they can’t. It’s important for me to respond to these things, even though there should be no reason to do so. In referring to Iran, we’ve lost 18 people over a very long period of time, as opposed to hundreds of thousands of people being lost in other Wars, and I’ve won the Wars in both Venezuela and Iran. See chart attached. Don’t believe these people that have lost their prestige and relevance. They are a waste of time, and grasping at straws. These are made up stories, FICTION, and that’s not what MAGA is all about! President DONALD J. TRUMP</div>
+              
+            
+          </div>
+        
+          <div class="post">
+            <div class="date">2027-01-01 · trumpstruth.org · <a href="https://www.trumpstruth.org/statuses/44135" target="_blank" rel="noopener" style="color:var(--accent)">原帖 ↗</a></div>
+            
+              <div class="en">The United States is winning like never before! President DONALD J. TRUMP</div>
+              
+            
+          </div>
+        
+        </div>
+        
+      
+    </div>
+  </section>
+  
+
+  <section class="module" id="tab-archive">
+    <div class="card">
+      <div class="arch">
+        <a href="2027-01-01.html">2027-01-01</a><a href="2026-12-31.html">2026-12-31</a><a href="2026-12-30.html">2026-12-30</a><a href="2026-12-29.html">2026-12-29</a><a href="2026-12-28.html">2026-12-28</a><a href="2026-12-27.html">2026-12-27</a><a href="2026-12-26.html">2026-12-26</a><a href="2026-12-25.html">2026-12-25</a><a href="2026-12-24.html">2026-12-24</a><a href="2026-12-23.html">2026-12-23</a><a href="2026-12-22.html">2026-12-22</a><a href="2026-12-21.html">2026-12-21</a><a href="2026-12-20.html">2026-12-20</a><a href="2026-12-19.html">2026-12-19</a><a href="2026-12-18.html">2026-12-18</a><a href="2026-12-17.html">2026-12-17</a><a href="2026-12-16.html">2026-12-16</a><a href="2026-12-14.html">2026-12-14</a><a href="2026-12-13.html">2026-12-13</a><a href="2026-12-12.html">2026-12-12</a><a href="2026-12-11.html">2026-12-11</a><a href="2026-12-10.html">2026-12-10</a><a href="2026-12-09.html">2026-12-09</a><a href="2026-12-08.html">2026-12-08</a><a href="2026-12-07.html">2026-12-07</a><a href="2026-12-06.html">2026-12-06</a><a href="2026-12-05.html">2026-12-05</a><a href="2026-12-04.html">2026-12-04</a><a href="2026-12-03.html">2026-12-03</a><a href="2026-12-01.html">2026-12-01</a>
+      </div>
+      
+    </div>
+  </section>
+
+  <div class="footer">
+    数据源：Google News · NYT · CNN · NPR · TASS · The Moscow Times · Global Times · France 24 · RFI · BBC · NOAA CPC · getdaytrends · trumpstruth.org<br>
+    每天北京时间 07:00 自动更新 · 历史日报永久归档 · 由 GitHub Actions 驱动
+  </div>
+</div>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab');
+  function show(key){
+    document.querySelectorAll('.module').forEach(function(s){ s.classList.remove('show'); });
+    var el = document.getElementById('tab-' + key);
+    if(el) el.classList.add('show');
+    tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.tab === key); });
+    if(history.replaceState) history.replaceState(null, '', '#' + key);
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.tab); }); });
+  var initial = location.hash ? location.hash.slice(1) : 'headlines';
+  if(!document.getElementById('tab-' + initial)) initial = 'headlines';
+  show(initial);
+})();
+</script>
+</body>
+</html>
